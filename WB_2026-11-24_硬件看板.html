@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能终端硬件情报日报 · 2026-11-24</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --card-bg: #fff; --border: #e4e7ed;
+    --text: #303133; --text-secondary: #606266; --text-tertiary: #909399;
+    --primary: #409eff; --success: #67c23a; --warning: #e6a23c; --danger: #f56c6c; --info: #909399;
+    --tag-a: #67c23a; --tag-b: #409eff; --tag-c: #e6a23c; --tag-d: #f56c6c; --tag-e: #aa55ff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06); --shadow-hover: 0 4px 20px rgba(0,0,0,0.1); --radius: 10px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:20px; }
+  .container { max-width:1200px; margin:0 auto; }
+  .header { background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); color:#fff; border-radius:var(--radius); padding:28px 32px; margin-bottom:20px; box-shadow:var(--shadow); }
+  .header h1 { font-size:24px; margin-bottom:8px; }
+  .header .subtitle { font-size:14px; opacity:0.9; }
+  .header .meta { display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  .meta-badge { background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.3); border-radius:20px; padding:4px 14px; font-size:13px; }
+  .stats-bar { display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+  .stat-item { background:var(--card-bg); border-radius:var(--radius); padding:14px 20px; box-shadow:var(--shadow); flex:1; min-width:140px; text-align:center; }
+  .stat-num { font-size:22px; font-weight:700; color:var(--primary); }
+  .stat-label { font-size:12px; color:var(--text-tertiary); margin-top:4px; }
+  .dim-panel { background:var(--card-bg); border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; box-shadow:var(--shadow); }
+  .dim-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .dim-title { font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .dim-title::before { content:''; width:4px; height:18px; background:var(--success); border-radius:2px; }
+  .dim-counter { font-size:14px; color:var(--text-secondary); }
+  .dim-counter .dim-num { font-size:18px; font-weight:600; color:var(--success); }
+  .dim-counter .dim-total { color:var(--text-tertiary); }
+  .dim-bar { width:100%; height:8px; background:#f0f2f5; border-radius:4px; margin-bottom:16px; overflow:hidden; }
+  .dim-bar-fill { height:100%; background:linear-gradient(90deg,#67c23a,#95d475); border-radius:4px; transition:width 0.5s; }
+  .dim-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .dim-chip { padding:8px 12px; border-radius:8px; font-size:13px; font-weight:500; display:flex; justify-content:space-between; align-items:center; }
+  .dim-chip.on { background:#f0f9eb; border:1px solid #c2e7b0; color:#67c23a; }
+  .dim-chip.off { background:#f5f7fa; border:1px solid #e4e7ed; color:#c0c4cc; }
+  .dim-chip .dim-count { font-size:11px; opacity:0.7; font-weight:400; }
+  .summary-section { background:var(--card-bg); border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; box-shadow:var(--shadow); }
+  .section-title { font-size:16px; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .section-title::before { content:''; width:4px; height:18px; background:var(--primary); border-radius:2px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead th { background:#f0f2f5; padding:10px 12px; text-align:left; font-weight:600; color:var(--text-secondary); border-bottom:2px solid var(--border); white-space:nowrap; }
+  tbody td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tbody tr:hover { background:#f5f7fa; }
+  tbody tr:last-child td { border-bottom:none; }
+  .td-title { font-weight:600; color:var(--text); }
+  .td-region { font-size:12px; font-weight:600; padding:2px 8px; border-radius:4px; white-space:nowrap; }
+  .region-cn { background:#ecf5ff; color:#409eff; }
+  .region-intl { background:#fdf6ec; color:#e6a23c; }
+  .source-tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:12px; white-space:nowrap; }
+  .source-a { background:#f0f9eb; color:var(--tag-a); border:1px solid #c2e7b0; }
+  .source-b { background:#ecf5ff; color:var(--tag-b); border:1px solid #b3d8ff; }
+  .source-c { background:#fdf6ec; color:var(--tag-c); border:1px solid #f5dab1; }
+  .source-d { background:#fef0f0; color:var(--tag-d); border:1px solid #fbc4c4; }
+  .source-e { background:#f3f0ff; color:var(--tag-e); border:1px solid #d3c2ff; }
+  .status-tag { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px; white-space:nowrap; margin-left:8px; }
+  .td-status .status-tag { margin-left:0; font-size:10px; padding:1px 6px; }
+  .status-coming { background:#ecf5ff; color:#409eff; border:1px solid #b3d8ff; }
+  .status-released { background:#f0f9eb; color:#67c23a; border:1px solid #c2e7b0; }
+  .status-progress { background:#f4f4f5; color:#909399; border:1px solid #e4e7ed; }
+  .intel-section { margin-bottom:24px; }
+  .intel-cards { display:grid; grid-template-columns:1fr; gap:16px; }
+  .intel-card { background:var(--card-bg); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; transition:box-shadow 0.3s; border-left:4px solid var(--primary); }
+  .intel-card.cn { border-left-color:var(--tag-b); }
+  .intel-card.intl { border-left-color:var(--tag-c); }
+  .intel-card:hover { box-shadow:var(--shadow-hover); }
+  .card-header { padding:16px 20px; cursor:pointer; display:flex; align-items:flex-start; gap:12px; user-select:none; }
+  .card-num { flex-shrink:0; width:28px; height:28px; border-radius:50%; background:#f0f2f5; color:var(--text-secondary); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+  .intel-card.cn .card-num { background:#ecf5ff; color:var(--tag-b); }
+  .intel-card.intl .card-num { background:#fdf6ec; color:var(--tag-c); }
+  .card-title-area { flex:1; }
+  .card-title { font-size:15px; font-weight:600; color:var(--text); margin-bottom:6px; }
+  .card-badges { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .card-badges .stars { font-size:12px; color:var(--warning); letter-spacing:1px; }
+  .card-domain { font-size:12px; color:var(--text-tertiary); background:#f5f7fa; padding:2px 8px; border-radius:4px; }
+  .card-toggle { flex-shrink:0; color:var(--text-tertiary); font-size:14px; transition:transform 0.3s; margin-top:4px; }
+  .intel-card.expanded .card-toggle { transform:rotate(180deg); }
+  .card-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+  .intel-card.expanded .card-body { max-height:3000px; }
+  .card-content { padding:0 20px 18px 20px; border-top:1px solid var(--border); padding-top:16px; }
+  .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; }
+  .field { display:flex; flex-direction:column; gap:4px; }
+  .field.full { grid-column:1 / -1; }
+  .field-label { font-size:12px; font-weight:600; color:var(--text-tertiary); letter-spacing:0.5px; }
+  .field-value { font-size:13px; color:var(--text-secondary); line-height:1.7; }
+  .field-value a { color:var(--primary); text-decoration:none; word-break:break-all; }
+  .field-value a:hover { text-decoration:underline; }
+  .field-value .tech-list { padding-left:0; list-style:none; }
+  .field-value .tech-list li { padding:2px 0; padding-left:18px; position:relative; }
+  .field-value .tech-list li::before { content:attr(data-num); position:absolute; left:0; font-weight:700; color:var(--primary); }
+  @media (max-width:768px) { .field-grid { grid-template-columns:1fr; } .dim-grid { grid-template-columns:repeat(2,1fr); } table { font-size:12px; } thead th,tbody td { padding:8px 6px; } }
+
+  html { scroll-behavior: smooth; }
+  .td-title a { color: inherit; text-decoration: none; }
+  .td-title a:hover { color: var(--primary); text-decoration: underline; }
+  .top-signals-panel { background:var(--card-bg); border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; box-shadow:var(--shadow); }
+  .top-signals-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .top-signals-title { font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .top-signals-title::before { content:''; width:4px; height:18px; background:var(--warning); border-radius:2px; }
+  .top-signals-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  .signal-card { background:linear-gradient(135deg,#f5f7fa,#fafafa); border-radius:8px; padding:12px 14px; border-left:3px solid var(--success); transition:box-shadow 0.3s; }
+  .signal-card:hover { box-shadow:var(--shadow-hover); }
+  .signal-card .sig-rank { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:var(--success); border-radius:50%; width:18px; height:18px; text-align:center; line-height:18px; margin-right:6px; }
+  .signal-card .sig-title { font-size:13px; font-weight:600; color:var(--text); line-height:1.4; }
+  .signal-card .sig-tags { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:4px; margin-top:6px; }
+  .signal-card .sig-dim { font-size:11px; background:#f0f9eb; color:#67c23a; border-radius:4px; padding:1px 6px; }
+  .signal-card .sig-stars { font-size:12px; color:#e6a23c; }
+  .signal-card .sig-key { font-size:11px; color:var(--text-secondary); line-height:1.5; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>智能终端硬件情报日报 · 2026-11-24</h1>
+    <div class="subtitle">采集口径：8类智能终端（平板/手机/智能手表/AR-VR眼镜/无线充/智能音箱/笔记本电脑/AI耳机·耳穿戴） | 搜索窗口60天 | 国内15条 + 国际15条</div>
+    <div class="meta">
+      <span class="meta-badge">总情报 30条</span>
+      <span class="meta-badge">国内 15条</span>
+      <span class="meta-badge">国际 15条</span>
+      <span class="meta-badge">信源 A-E级</span>
+      <span class="meta-badge">搜索窗口 60天</span>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">30</div><div class="stat-label">总情报数</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">A级信源</div></div>
+    <div class="stat-item"><div class="stat-num">22</div><div class="stat-label">B级信源</div></div>
+    <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">覆盖产品类别</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">五星条数</div></div>
+  </div>
+
+  <!-- Dimension Coverage Panel -->
+  <div class="dim-panel">
+    <div class="dim-header">
+      <div class="dim-title">技术维度覆盖面板</div>
+      <div class="dim-counter"><span class="dim-num">14</span><span class="dim-total"> / 16 维度</span></div>
+    </div>
+    <div class="dim-bar"><div class="dim-bar-fill" style="width:87.50%"></div></div>
+    <div class="dim-grid">
+      <div class="dim-chip on">SoC/芯片 <span class="dim-count">11条</span></div><div class="dim-chip on">显示/OLED <span class="dim-count">10条</span></div><div class="dim-chip on">电池/快充 <span class="dim-count">1条</span></div><div class="dim-chip on">散热 <span class="dim-count">1条</span></div><div class="dim-chip on">无线通信 <span class="dim-count">5条</span></div><div class="dim-chip on">音频 <span class="dim-count">7条</span></div><div class="dim-chip on">摄像头 <span class="dim-count">1条</span></div><div class="dim-chip on">结构/工艺 <span class="dim-count">18条</span></div><div class="dim-chip on">传感器 <span class="dim-count">3条</span></div><div class="dim-chip off">手写笔/触控 <span class="dim-count">0条</span></div><div class="dim-chip on">生物识别 <span class="dim-count">2条</span></div><div class="dim-chip on">AI/NPU <span class="dim-count">8条</span></div><div class="dim-chip off">马达/触觉 <span class="dim-count">0条</span></div><div class="dim-chip on">折叠屏 <span class="dim-count">2条</span></div><div class="dim-chip on">BMS/电源 <span class="dim-count">13条</span></div><div class="dim-chip on">认证/合规 <span class="dim-count">8条</span></div>
+    </div>
+  </div>
+
+  <!-- Top 5 Key Signals -->
+  <div class="top-signals-panel">
+    <div class="top-signals-header">
+      <div class="top-signals-title">今日重点信号 Top 5</div>
+      <div style="font-size:12px;color:var(--text-tertiary);">排序：星级降序→信源等级→状态优先→时间倒序</div>
+    </div>
+    <div class="top-signals-grid">
+            <div class="signal-card">
+        <div><span class="sig-rank">1</span><span class="sig-title">Nothing 首款 AI 原生硬件 Ear (note) 曝光：耳机盒内置麦克风，可录线下会议</span></div>
+        <div class="sig-tags"><span class="sig-dim">音频</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">充电盒内集成麦克风阵列；主打线下会议录音与转写；官宣 12 月 8 日亮相，无屏幕设计</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">2</span><span class="sig-title">消息称三星 2029 年存储产能已近售罄，部分客户开抢 2031 年产能</span></div>
+        <div class="sig-tags"><span class="sig-dim">BMS/电源</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">2029 年存储产能接近售罄；部分客户已开始锁定 2031 年产能；面向 AI 数据中心与终端双线</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">3</span><span class="sig-title">华为麒麟 9050 新一代芯片级安全架构公开：首批通过抗量子攻击检测的移动 SoC</span></div>
+        <div class="sig-tags"><span class="sig-dim">SoC/芯片</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">MSP 安全处理器 + eSE 安全芯片双芯协同；获 CCRC EAL5+ 安全认证；首个芯片级隐私安全 SoC 平台；</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">4</span><span class="sig-title">四大国产屏厂送测阔直板方案：安卓阵营 2027 年将迎形态集中爆发</span></div>
+        <div class="sig-tags"><span class="sig-dim">显示/OLED</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">京东方、TCL 华星、天马、维信诺同步送测阔直板（宽比例直板）面板；预计 2027 年安卓阵营集中上市</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">5</span><span class="sig-title">消息称台积电等晶圆代工厂调价：涨幅 10% 至逾 20%</span></div>
+        <div class="sig-tags"><span class="sig-dim">SoC/芯片</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">晶圆代工报价上调，涨幅区间 10% 至逾 20%；覆盖先进制程与成熟制程</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Table -->
+  <div class="summary-section">
+    <div class="section-title">今日概要表</div>
+    <table>
+      <thead><tr><th>#</th><th>标题</th><th>区域</th><th>领域</th><th>上市状态</th><th>信源</th><th>时间</th><th>重要度</th></tr></thead>
+      <tbody>
+<tr><td>1</td><td class="td-title"><a href="#card-1">一加 Turbo7 Pro 疑似入网：100W 闪充 + 电池不低于 9000mAh</a></td><td><span class="td-region region-cn">国内</span></td><td>电池/快充/BMS/电源/认证/合规</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-18</td><td>★★★</td></tr>
+<tr><td>2</td><td class="td-title"><a href="#card-2">小米 Watch6 曝光：eSIM 全智能手表，大概率与小米 18 标准版同场</a></td><td><span class="td-region region-cn">国内</span></td><td>无线通信/SoC/芯片/BMS/电源</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-11-17</td><td>★★★</td></tr>
+<tr><td>3</td><td class="td-title"><a href="#card-3">酷态科预告 11 月 20 日推出 iPhone 磁吸充电宝新品</a></td><td><span class="td-region region-cn">国内</span></td><td>BMS/电源/无线通信/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-11-17</td><td>★★</td></tr>
+<tr><td>4</td><td class="td-title"><a href="#card-4">紫光展锐推出多维智存引擎：芯片级扩展 UFS 空间，系统延迟降低 20%</a></td><td><span class="td-region region-cn">国内</span></td><td>SoC/芯片/BMS/电源/结构/工艺</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-21</td><td>★★★</td></tr>
+<tr><td>5</td><td class="td-title"><a href="#card-5">韩国高考用「0 级短信」反智能眼镜作弊：单场抓获 54 名违规考生</a></td><td><span class="td-region region-cn">国内</span></td><td>认证/合规/无线通信/结构/工艺</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-21</td><td>★★★</td></tr>
+<tr><td>6</td><td class="td-title"><a href="#card-6">联想概念机 Hoverview 曝光：约 12 英寸 9:5 悬浮屏，将亮相 CES 2027</a></td><td><span class="td-region region-cn">国内</span></td><td>结构/工艺/显示/OLED/散热</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-20</td><td>★★★</td></tr>
+<tr><td>7</td><td class="td-title"><a href="#card-7">商务部：1-10 月重点平台智能眼镜销售额增长 1 倍</a></td><td><span class="td-region region-cn">国内</span></td><td>传感器/显示/OLED/认证/合规</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-20</td><td>★★★</td></tr>
+<tr><td>8</td><td class="td-title"><a href="#card-8">华为麒麟 9050 新一代芯片级安全架构公开：首批通过抗量子攻击检测的移动 SoC</a></td><td><span class="td-region region-cn">国内</span></td><td>SoC/芯片/认证/合规/AI/NPU</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-18</td><td>★★★★</td></tr>
+<tr><td>9</td><td class="td-title"><a href="#card-9">麒麟 9050 配备新一代显示 DPU：支持全彩 AI-HDR2020</a></td><td><span class="td-region region-cn">国内</span></td><td>显示/OLED/SoC/芯片/AI/NPU</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-17</td><td>★★★</td></tr>
+<tr><td>10</td><td class="td-title"><a href="#card-10">四大国产屏厂送测阔直板方案：安卓阵营 2027 年将迎形态集中爆发</a></td><td><span class="td-region region-cn">国内</span></td><td>显示/OLED/结构/工艺/折叠屏</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-17</td><td>★★★★</td></tr>
+<tr><td>11</td><td class="td-title"><a href="#card-11">荣耀 HONOR LIFE FlyPods X10 Pro 半入耳降噪耳机发布：国补价 179.1 元</a></td><td><span class="td-region region-cn">国内</span></td><td>音频/SoC/芯片/结构/工艺</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-11-23</td><td>★★★</td></tr>
+<tr><td>12</td><td class="td-title"><a href="#card-12">蚂蚁阿福发布 AI 健康手环「福环」与 AI 健康戒指「福戒」</a></td><td><span class="td-region region-cn">国内</span></td><td>生物识别/传感器/AI/NPU</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-11-23</td><td>★★★</td></tr>
+<tr><td>13</td><td class="td-title"><a href="#card-13">小米 REDMI 多款笔记本执行涨价：涨幅最高 500 元</a></td><td><span class="td-region region-cn">国内</span></td><td>BMS/电源/SoC/芯片/结构/工艺</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-11-23</td><td>★★★★</td></tr>
+<tr><td>14</td><td class="td-title"><a href="#card-14">飞傲 UTWS17 无线蓝牙耳机功率放大器发售：双 AK4333 + OLED 屏，1299 元</a></td><td><span class="td-region region-cn">国内</span></td><td>音频/BMS/电源/无线通信</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-11-20</td><td>★★★</td></tr>
+<tr><td>15</td><td class="td-title"><a href="#card-15">哈曼卡顿 Liora 艺术音箱发布：9 扬声器架构，首发价 10999 元</a></td><td><span class="td-region region-cn">国内</span></td><td>音频/结构/工艺/AI/NPU</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-11-17</td><td>★★★</td></tr>
+<tr><td>16</td><td class="td-title"><a href="#card-16">Nothing 首款 AI 原生硬件 Ear (note) 曝光：耳机盒内置麦克风，可录线下会议</a></td><td><span class="td-region region-intl">国际</span></td><td>音频/传感器/AI/NPU</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-24</td><td>★★★★</td></tr>
+<tr><td>17</td><td class="td-title"><a href="#card-17">古尔曼：苹果将推红色特别版 HomePod mini 2 与 AirPods Max 2</a></td><td><span class="td-region region-intl">国际</span></td><td>结构/工艺/音频/AI/NPU</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-11-24</td><td>★★★</td></tr>
+<tr><td>18</td><td class="td-title"><a href="#card-18">三星 Galaxy Fit4 法国售价曝光：涨价约 14%，预估无缘非接触支付</a></td><td><span class="td-region region-intl">国际</span></td><td>BMS/电源/生物识别/认证/合规</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-11-24</td><td>★★★</td></tr>
+<tr><td>19</td><td class="td-title"><a href="#card-19">三星 Galaxy Z Fold9 Ultra 等三款折叠影像规格曝光：主摄沿用前代方案</a></td><td><span class="td-region region-intl">国际</span></td><td>摄像头/折叠屏/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-11-24</td><td>★★★</td></tr>
+<tr><td>20</td><td class="td-title"><a href="#card-20">消息称 iPhone 18 / 18e / Air 2 明年 3 月发布，屏幕最早下月量产</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/BMS/电源/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-19</td><td>★★★</td></tr>
+<tr><td>21</td><td class="td-title"><a href="#card-21">消息称三星 2029 年存储产能已近售罄，部分客户开抢 2031 年产能</a></td><td><span class="td-region region-intl">国际</span></td><td>BMS/电源/SoC/芯片/结构/工艺</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-24</td><td>★★★★</td></tr>
+<tr><td>22</td><td class="td-title"><a href="#card-22">三星安卓笔记本再曝细节：App 适配键鼠操作，整合手机端 AI 技能</a></td><td><span class="td-region region-intl">国际</span></td><td>SoC/芯片/AI/NPU/结构/工艺</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-c">C</span></td><td>2026-11-20</td><td>★★★</td></tr>
+<tr><td>23</td><td class="td-title"><a href="#card-23">LG Display 取消 3 万亿韩元 OLED 生产设施投资计划</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/BMS/电源/结构/工艺</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-19</td><td>★★★</td></tr>
+<tr><td>24</td><td class="td-title"><a href="#card-24">JEDEC 预览 DDR6 内存规范：总线宽度提升 50%，模组长度大减 44%</a></td><td><span class="td-region region-intl">国际</span></td><td>BMS/电源/结构/工艺/SoC/芯片</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-19</td><td>★★★</td></tr>
+<tr><td>25</td><td class="td-title"><a href="#card-25">消息称苹果重新评估 OLED 版 iMac：开发进度可能推迟甚至取消</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/BMS/电源/结构/工艺</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-c">C</span></td><td>2026-11-19</td><td>★★★</td></tr>
+<tr><td>26</td><td class="td-title"><a href="#card-26">消息称台积电等晶圆代工厂调价：涨幅 10% 至逾 20%</a></td><td><span class="td-region region-intl">国际</span></td><td>SoC/芯片/认证/合规/BMS/电源</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-17</td><td>★★★★</td></tr>
+<tr><td>27</td><td class="td-title"><a href="#card-27">Meta 启动 Quest 平台 3D 电影销售与租赁：片库当前 150 部</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/音频/AI/NPU</td><td class="td-status"></td><td><span class="source-tag source-c">C</span></td><td>2026-11-20</td><td>★★</td></tr>
+<tr><td>28</td><td class="td-title"><a href="#card-28">Grado 推出开放式头戴耳机 GW200：支持 aptX Lossless</a></td><td><span class="td-region region-intl">国际</span></td><td>音频/无线通信/结构/工艺</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-11-18</td><td>★★</td></tr>
+<tr><td>29</td><td class="td-title"><a href="#card-29">日本运营商 KDDI 时隔 8 年发布 INFOBAR ZERO：刻意砍掉网页浏览与社交</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/结构/工艺/认证/合规</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-11-18</td><td>★★★</td></tr>
+<tr><td>30</td><td class="td-title"><a href="#card-30">夏普发布 AQUOS sense11：骁龙 7s Gen 3 + 240Hz OLED 面板</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/SoC/芯片/认证/合规</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-11-17</td><td>★★★</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Domestic Intelligence -->
+  <div class="intel-section">
+    <div class="section-title">一、国内情报（15条）</div>
+      <div class="intel-cards">
+<!-- Card 1: 一加 Turbo7 Pro 疑似入网：100W 闪充 + 电池不低于 9000mAh -->
+      <div class="intel-card cn expanded" id="card-1">
+        <div class="card-header" onclick="toggleCard('card-1')">
+          <div class="card-num">1</div>
+          <div class="card-title-area">
+            <div class="card-title">一加 Turbo7 Pro 疑似入网：100W 闪充 + 电池不低于 9000mAh</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">电池/快充/BMS/电源/认证/合规</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">认证入网</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-18 依据入网信息报道，参数与一加 Turbo 系列迭代节奏一致</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">支持 100W 有线闪充；电池容量不低于 9000mAh；定位性能向中高端直板机</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">9000mAh 级电芯配 100W 快充，把万级电池与大功率充电同时下放到性能机</li><li data-num="②">高硅负极方案是容量跃升的主要路径</li><li data-num="③">入网阶段即锁定充电规格，说明充电器与电芯方案已定版</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">9000mAh + 100W 的组合把「续航焦虑」从中端机彻底抹平，也倒逼机身厚度与散热设计重新平衡</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">大容量硅碳电芯的循环寿命与热管理是 BMS 设计的新难点，需要与快充策略联动调优</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">一加 / Turbo7 Pro</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-18</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/799.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">一加 Turbo7 Pro 入网信息（2026-11-18）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">入网信息未含具体电芯化学体系与机身厚度，需等官方公布</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 2: 小米 Watch6 曝光：eSIM 全智能手表，大概率与小米 18 标准版同场 -->
+      <div class="intel-card cn" id="card-2">
+        <div class="card-header" onclick="toggleCard('card-2')">
+          <div class="card-num">2</div>
+          <div class="card-title-area">
+            <div class="card-title">小米 Watch6 曝光：eSIM 全智能手表，大概率与小米 18 标准版同场</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">无线通信/SoC/芯片/BMS/电源</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-17 爆料，与小米 18 标准版发布节奏的公开信息一致</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">eSIM 独立通信；定位全智能手表；预计与小米 18 标准版一同登场</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">eSIM 独立通话意味着手表需自带基带与射频，功耗与天线净空压力显著上升</li><li data-num="②">全智能定位要求更强的 AP 与更大内存</li><li data-num="③">续航与独立通信的矛盾需靠低功耗基带与调度解决</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">eSIM 全智能手表是穿戴从「手机配件」转向「独立终端」的分水岭，直接决定手表端 SoC 的选型档次</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">eSIM 手表的射频共存与功耗预算是硬件架构的核心难点，也是与运营商认证绑定的关键项</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">小米 / Watch6</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-17</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/239.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">小米 Watch6 爆料（2026-11-17）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">爆料信息，官方未确认型号命名与发布时间</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 3: 酷态科预告 11 月 20 日推出 iPhone 磁吸充电宝新品 -->
+      <div class="intel-card cn" id="card-3">
+        <div class="card-header" onclick="toggleCard('card-3')">
+          <div class="card-num">3</div>
+          <div class="card-title-area">
+            <div class="card-title">酷态科预告 11 月 20 日推出 iPhone 磁吸充电宝新品</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">BMS/电源/无线通信/结构/工艺</span>
+              <span class="stars">★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-17 预告稿，属官方预热</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">面向 iPhone 的磁吸充电宝；11 月 20 日发布；容量与功率官方未在预告中披露</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">磁吸对位决定无线充耦合效率，磁环阵列设计直接影响温升</li><li data-num="②">磁吸充电宝需在厚度与容量之间取舍</li><li data-num="③">对位精度不足会导致异物检测频繁触发</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">磁吸充电宝是 Qi2.2 生态扩容最快的品类，配件厂的节奏反映 iPhone 磁吸标准的落地速度</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">磁环阵列与线圈偏移容差是无线充结构设计的核心参数，直接影响充电效率与发热</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">酷态科 / Cuktech</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-17</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/087.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">酷态科磁吸充电宝预告（2026-11-17）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">预告阶段，容量/功率/售价均未公布，发布后需复核</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 4: 紫光展锐推出多维智存引擎：芯片级扩展 UFS 空间，系统延迟降低 20% -->
+      <div class="intel-card cn" id="card-4">
+        <div class="card-header" onclick="toggleCard('card-4')">
+          <div class="card-num">4</div>
+          <div class="card-title-area">
+            <div class="card-title">紫光展锐推出多维智存引擎：芯片级扩展 UFS 空间，系统延迟降低 20%</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/BMS/电源/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">技术方案</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-21 报道，参数为紫光展锐实验室数据，属官方宣称口径</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">芯片级 UFS 空间扩展，支持多档位扩容；官方称系统延迟降低 20%、应用保活提升 20%、UFS 调度效率提升 15%、应用生命周期有效率 95%</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">CPU 与 DDR 联动 QoS、UFS Controller 与 PHY 联合优化，把闪存当内存池调度</li><li data-num="②">与存储厂商联合做颗粒特性适配与固件参数调优</li><li data-num="③">用物理隔离 + 算法优化缓解 UFS 交换场景的寿命损耗</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">在 DRAM 涨价的窗口期，用闪存扩容换等效内存是一条低成本路线，直接冲击入门平板与入门手机的内存配置策略</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">对 4GB/6GB 入门平板的 BOM 影响直接：可用更低 DRAM 配置达成接近的流畅度，但需评估 UFS 寿命与写入放大</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">紫光展锐 / UNISOC</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-21</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/030/317.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">紫光展锐多维智存引擎发布报道（2026-11-21）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">均为实验室宣称数据，第三方实测缺失；首发机型未公布</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 5: 韩国高考用「0 级短信」反智能眼镜作弊：单场抓获 54 名违规考生 -->
+      <div class="intel-card cn" id="card-5">
+        <div class="card-header" onclick="toggleCard('card-5')">
+          <div class="card-num">5</div>
+          <div class="card-title-area">
+            <div class="card-title">韩国高考用「0 级短信」反智能眼镜作弊：单场抓获 54 名违规考生</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">认证/合规/无线通信/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-19 与 11-21 两篇报道前后印证，事件链条完整</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">全国手机强制响铃 10.5 秒的紧急灾难通知；单场考试查获 54 名利用电子设备违规考生；考点对考生眼镜逐一检查</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">用广播级 0 级短信做全场设备扰动，属通信层反作弊</li><li data-num="②">智能眼镜的小型化使其难以在考点被肉眼识别</li><li data-num="③">监管压力会推动考场信号屏蔽与设备检测设备的需求</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">智能眼镜的第一道规模化阻力不是技术而是合规：考场、涉密场所的准入限制会直接影响产品定义（是否保留独立通信、是否可物理断连）</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">面向行业市场的 AR 眼镜需预留硬件级合规开关（可审计的断连/禁用模式），这是进入政企与教育场景的前置条件</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">韩国教育部 / 智能眼镜监管</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-21</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/030/387.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">韩国高考智能眼镜反作弊报道（2026-11-21）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">属境外监管事件，对国内政策的直接外溢效应待观察</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 6: 联想概念机 Hoverview 曝光：约 12 英寸 9:5 悬浮屏，将亮相 CES 2027 -->
+      <div class="intel-card cn" id="card-6">
+        <div class="card-header" onclick="toggleCard('card-6')">
+          <div class="card-num">6</div>
+          <div class="card-title-area">
+            <div class="card-title">联想概念机 Hoverview 曝光：约 12 英寸 9:5 悬浮屏，将亮相 CES 2027</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">结构/工艺/显示/OLED/散热</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">技术方案</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-20 曝光稿，属展会前的概念机披露</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">约 12 英寸、9:5 宽比例；屏幕以悬浮形态与主机分离；计划在 CES 2027 展出</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">屏幕与主机结构分离，用悬浮/升降机构替代传统转轴</li><li data-num="②">9:5 宽比例在平板形态里少见，偏向横向内容消费</li><li data-num="③">机械结构带来新的散热与走线路径设计空间</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">平板形态创新长期停滞在「薄 + 大屏」，悬浮结构是少数从机械层面重新定义使用姿态的尝试，可作为二合一产品的新形态参照</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">悬浮/升降机构对整机刚性、线缆寿命与重量分布提出新要求，是结构预研可直接借鉴的样本</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">联想 / Hoverview</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-20</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/029/815.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">联想 Hoverview 概念机曝光（2026-11-20）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">概念机，无量产时间与售价；机械结构的耐久性未披露</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 7: 商务部：1-10 月重点平台智能眼镜销售额增长 1 倍 -->
+      <div class="intel-card cn" id="card-7">
+        <div class="card-header" onclick="toggleCard('card-7')">
+          <div class="card-num">7</div>
+          <div class="card-title-area">
+            <div class="card-title">商务部：1-10 月重点平台智能眼镜销售额增长 1 倍</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">传感器/显示/OLED/认证/合规</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-20 转述商务部数据，与国补政策落地节奏一致</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">1-10 月重点平台智能眼镜销售额同比增长 1 倍；同期具身智能机器人销售额增长 25.2%</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">政策补贴直接把智能眼镜从尝鲜品类推成有规模的消费品类</li><li data-num="②">销售额翻倍快于销量，说明均价在抬升而非纯低价冲量</li><li data-num="③">补贴退坡后能否维持增长是关键观察点</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">官方口径确认智能眼镜进入规模化窗口，意味着供应链备货与产能规划可以按消费电子节奏而非极客小众来排</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">规模上量会倒逼光机、波导与 Micro-LED 的成本下探，是 AR 硬件预研从样品走向量产的前提</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">商务部 / 智能眼镜</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-20</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/029/762.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">商务部智能眼镜销售额数据（2026-11-20）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">仅公布增速未公布绝对销售额；统计口径为「重点平台」，不覆盖全渠道</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 8: 华为麒麟 9050 新一代芯片级安全架构公开：首批通过抗量子攻击检测的移动 SoC -->
+      <div class="intel-card cn" id="card-8">
+        <div class="card-header" onclick="toggleCard('card-8')">
+          <div class="card-num">8</div>
+          <div class="card-title-area">
+            <div class="card-title">华为麒麟 9050 新一代芯片级安全架构公开：首批通过抗量子攻击检测的移动 SoC</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/认证/合规/AI/NPU</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">技术方案</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-18 报道，与 11-17 麒麟 9050 显示 DPU 披露同属一轮架构公开</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">MSP 安全处理器 + eSE 安全芯片双芯协同；获 CCRC EAL5+ 安全认证；首个芯片级隐私安全 SoC 平台；支持后量子密码功能，为首批获权威检测的抗量子攻击移动 SoC</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">MSP 移动安全处理器与 eSE 独立安全芯片双芯协同，覆盖启动/数据/隐私/通信四条链路</li><li data-num="②">支持后量子密码功能，为抗量子迁移预留硬件通路</li><li data-num="③">作为麒麟 9050 τ 芯片的组成部分，与「逻辑折叠」架构同代推进</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">移动 SoC 的竞争维度从纯算力扩展到密码学安全，抗量子能力成为旗舰平台的长周期护城河；对终端厂商意味着安全认证将成为新的准入项</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">终端硬件架构需为独立安全域预留面积与功耗预算，安全认证周期也要前移到芯片选型阶段</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">华为 / 麒麟 9050</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-18</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/913.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">华为麒麟 9050 系列芯片级安全架构公开报道（2026-11-18）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">华为未公布检测机构名称与具体算法套件，量产机型适配范围待确认</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 9: 麒麟 9050 配备新一代显示 DPU：支持全彩 AI-HDR2020 -->
+      <div class="intel-card cn" id="card-9">
+        <div class="card-header" onclick="toggleCard('card-9')">
+          <div class="card-num">9</div>
+          <div class="card-title-area">
+            <div class="card-title">麒麟 9050 配备新一代显示 DPU：支持全彩 AI-HDR2020</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/SoC/芯片/AI/NPU</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">技术方案</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-17 报道，与同期麒麟 9050 安全架构披露互为印证</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">集成新一代显示 DPU，支持全彩 AI-HDR2020 显示处理；面向旗舰直板与大折叠机型</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">显示 DPU 独立承担 HDR 映射与色彩管理，减轻 GPU 负载</li><li data-num="②">AI-HDR2020 把动态色调映射做成实时逐帧处理</li><li data-num="③">为双层 OLED 等高动态屏幕提供驱动侧支撑</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">显示后处理从屏幕驱动 IC 上移到 SoC 侧，意味着屏幕选型与 SoC 能力必须联合定义，面板厂的话语权被削弱</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">终端显示架构需重新划分 SoC DPU 与 DDIC 的分工，影响屏幕规格定义与功耗分配</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">华为 / 麒麟 9050</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-17</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/159.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">麒麟 9050 显示 DPU 能力披露（2026-11-17）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方未公布 DPU 算力与支持的面板峰值亮度上限</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 10: 四大国产屏厂送测阔直板方案：安卓阵营 2027 年将迎形态集中爆发 -->
+      <div class="intel-card cn" id="card-10">
+        <div class="card-header" onclick="toggleCard('card-10')">
+          <div class="card-num">10</div>
+          <div class="card-title-area">
+            <div class="card-title">四大国产屏厂送测阔直板方案：安卓阵营 2027 年将迎形态集中爆发</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/结构/工艺/折叠屏</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">供应链</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-17 报道，与 11-21 多家厂商跟进阔直板形态的消息相互印证</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">京东方、TCL 华星、天马、维信诺同步送测阔直板（宽比例直板）面板；预计 2027 年安卓阵营集中上市</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">面板比例从 20:9 向更宽的阔直板迁移，提升单屏有效显示面积</li><li data-num="②">宽比例需要重新设计背光与驱动走线，屏厂需改造产线</li><li data-num="③">形态变化同时牵动中框、天线净空与握持重心</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">屏厂集体送测意味着形态创新已从单品牌试水转为供应链级共识，2027 年安卓旗舰的外观分化将由面板比例驱动</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">宽比例屏对整机结构、天线布局与电池堆叠都是系统性改动，需在预研阶段与屏厂同步定义</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">京东方 / TCL 华星 / 天马 / 维信诺</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-17</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/219.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">国产屏厂阔直板送测报道（2026-11-17）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">具体面板尺寸、分辨率与量产时间未公布；阔直板是否为最终命名待确认</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 11: 荣耀 HONOR LIFE FlyPods X10 Pro 半入耳降噪耳机发布：国补价 179.1 元 -->
+      <div class="intel-card cn" id="card-11">
+        <div class="card-header" onclick="toggleCard('card-11')">
+          <div class="card-num">11</div>
+          <div class="card-title-area">
+            <div class="card-title">荣耀 HONOR LIFE FlyPods X10 Pro 半入耳降噪耳机发布：国补价 179.1 元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">音频/SoC/芯片/结构/工艺</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-23 报道，与荣耀 700 系列同场发布节奏一致</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">半入耳形态 + 主动降噪；国补价 179.1 元；归属荣耀 HONOR LIFE 生态子品牌</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">半入耳做 ANC 依赖前馈麦克风与腔体泄漏补偿算法</li><li data-num="②">百元档 ANC 普及，说明降噪算法已从旗舰下放到入门 SoC</li><li data-num="③">与荣耀手机/平板做生态联动</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">ANC 半入耳被压到 179 元档，意味着降噪从卖点变成入门标配，中端耳机的差异化只能转向端侧 AI 与佩戴舒适度</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">半入耳 ANC 对麦克风布局与腔体密封设计要求更高，是低成本声学结构的现实约束样本</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">荣耀 / HONOR LIFE FlyPods X10 Pro</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-23</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/030/937.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">HONOR LIFE FlyPods X10 Pro 发布（2026-11-23）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">未公布芯片平台、降噪深度与续航时长</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 12: 蚂蚁阿福发布 AI 健康手环「福环」与 AI 健康戒指「福戒」 -->
+      <div class="intel-card cn" id="card-12">
+        <div class="card-header" onclick="toggleCard('card-12')">
+          <div class="card-num">12</div>
+          <div class="card-title-area">
+            <div class="card-title">蚂蚁阿福发布 AI 健康手环「福环」与 AI 健康戒指「福戒」</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">生物识别/传感器/AI/NPU</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-23 报道，产品归属蚂蚁阿福 AI 健康业务线</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">手环 + 戒指双形态；主打 AI 健康管理；具体传感器与售价官方未在报道中披露</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">戒指形态把 PPG 与温度传感塞进极小体积，对天线与电池是极限挑战</li><li data-num="②">健康数据与大模型结合做趋势解读，而非单点数值</li><li data-num="③">手环与戒指分工，覆盖连续监测与夜间佩戴场景</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">互联网厂商切入穿戴硬件，把竞争焦点从传感器精度转向健康数据的解读能力，对传统穿戴厂商是软件侧的降维压力</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">戒指形态的堆叠密度是穿戴结构预研的边界样本；健康算法闭环也要求终端侧预留更强的端侧推理能力</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">蚂蚁集团 / 阿福</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-23</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/030/788.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">蚂蚁阿福福环/福戒发布（2026-11-23）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方未公布传感器型号、续航与售价，属发布初期信息；算法合规性待观察</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 13: 小米 REDMI 多款笔记本执行涨价：涨幅最高 500 元 -->
+      <div class="intel-card cn" id="card-13">
+        <div class="card-header" onclick="toggleCard('card-13')">
+          <div class="card-num">13</div>
+          <div class="card-title-area">
+            <div class="card-title">小米 REDMI 多款笔记本执行涨价：涨幅最高 500 元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">BMS/电源/SoC/芯片/结构/工艺</span>
+              <span class="stars">★★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">供应链</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-23 报道，与同期存储芯片涨价、晶圆代工调价信号形成链条印证</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">REDMI 多款在售笔记本调价，单机涨幅最高 500 元；涉及内存/存储配置机型</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">存储与内存成本上行直接传导到整机售价，轻薄本首当其冲</li><li data-num="②">同价位段只能通过降配内存/存储或换用更低频颗粒消化成本</li><li data-num="③">涨价先于配置调整，说明厂商在保毛利而非保份额</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">笔记本是存储成本占比最高的智能终端之一，涨价落地意味着 2027 年产品定义必须提前锁定内存/存储长协，否则规格表会被成本反噬</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">BOM 结构里 DRAM/NAND 占比上升，会挤压散热、屏幕与结构的预算，预研阶段需要重排优先级</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">小米 / REDMI Book</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-23</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/030/787.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">REDMI 笔记本涨价报道（2026-11-23）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方未公布调价原因与涉及的具体型号清单，需以渠道价为准</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 14: 飞傲 UTWS17 无线蓝牙耳机功率放大器发售：双 AK4333 + OLED 屏，1299 元 -->
+      <div class="intel-card cn" id="card-14">
+        <div class="card-header" onclick="toggleCard('card-14')">
+          <div class="card-num">14</div>
+          <div class="card-title-area">
+            <div class="card-title">飞傲 UTWS17 无线蓝牙耳机功率放大器发售：双 AK4333 + OLED 屏，1299 元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">音频/BMS/电源/无线通信</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">上市开售</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-20 发售报道，参数为官方规格</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">双 AK4333 DAC；配 OLED 显示屏；无触点无线充电仓；售价 1299 元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">把有线 HiFi 耳机转成真无线的耳放模块形态，双 DAC 做左右声道独立解码</li><li data-num="②">充电仓采用无触点无线充电，省去金属触点氧化问题</li><li data-num="③">带屏可视化当前码率与电量</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">耳放模块是「耳机 + 独立算力」的另一种路径：不追求端侧大模型，而是把解码与推力做到极致，说明耳穿戴的算力分化正在形成两条路线</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">无触点无线充电仓是结构件与电源管理的复合创新，对防水与寿命都有正面价值</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">飞傲 / UTWS17</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-20</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/029/828.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">飞傲 UTWS17 发售（2026-11-20）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">未公布蓝牙版本与单次续航；无触点充电效率未披露</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 15: 哈曼卡顿 Liora 艺术音箱发布：9 扬声器架构，首发价 10999 元 -->
+      <div class="intel-card cn" id="card-15">
+        <div class="card-header" onclick="toggleCard('card-15')">
+          <div class="card-num">15</div>
+          <div class="card-title-area">
+            <div class="card-title">哈曼卡顿 Liora 艺术音箱发布：9 扬声器架构，首发价 10999 元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">音频/结构/工艺/AI/NPU</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-17 报道，参数为官方口径</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">9 扬声器声学架构；灯效与音频播放联动；首发价 10999 元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">9 单元多路分频，靠独立功放通道做声场整形</li><li data-num="②">灯效与音频信号联动，把视觉做成声学的延伸</li><li data-num="③">高端桌面音箱以声学架构而非智能助手作为主卖点</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">在智能音箱普遍卷 AI 助手的当下，高端线反而回到纯声学架构竞争，说明「智能」并非高端市场的溢价来源</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">多单元多通道的功放与散热布局，是大尺寸桌面音频终端的结构设计参照</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">哈曼卡顿 / Liora</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-17</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/286.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">哈曼卡顿 Liora 发布（2026-11-17）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">未公布单元尺寸、总功率与是否支持空间音频</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+  </div>
+
+  <!-- International Intelligence -->
+  <div class="intel-section">
+    <div class="section-title">二、国际情报（15条）</div>
+      <div class="intel-cards">
+<!-- Card 16: Nothing 首款 AI 原生硬件 Ear (note) 曝光：耳机盒内置麦克风，可录线下会议 -->
+      <div class="intel-card intl" id="card-16">
+        <div class="card-header" onclick="toggleCard('card-16')">
+          <div class="card-num">16</div>
+          <div class="card-title-area">
+            <div class="card-title">Nothing 首款 AI 原生硬件 Ear (note) 曝光：耳机盒内置麦克风，可录线下会议</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">音频/传感器/AI/NPU</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-24 曝光稿，与 11-21 Nothing 官宣 12 月 8 日「无屏 AI 原生硬件」亮相互为印证</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">充电盒内集成麦克风阵列；主打线下会议录音与转写；官宣 12 月 8 日亮相，无屏幕设计</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">把录音麦克风从耳机本体移到充电盒，用更充裕的腔体换收音信噪比</li><li data-num="②">耳机盒变成独立录音终端，脱离佩戴即可工作</li><li data-num="③">与手机端 AI 转写流水线协同，形成会议闭环</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">Nothing 把 AI 耳机的形态从「耳内」扩展到「盒内」，说明端侧 AI 音频硬件的竞争点已从耳机本体转向拾音前端与场景闭环</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">充电盒内置麦克风涉及结构开孔、防风噪与电池分配，是耳穿戴硬件架构的新课题</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Nothing / Ear (note)</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-24</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/031/249.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">Nothing Ear (note) 曝光（2026-11-24）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">曝光阶段，官方未公布芯片平台、录音时长与售价；12-08 发布后需复核</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 17: 古尔曼：苹果将推红色特别版 HomePod mini 2 与 AirPods Max 2 -->
+      <div class="intel-card intl" id="card-17">
+        <div class="card-header" onclick="toggleCard('card-17')">
+          <div class="card-num">17</div>
+          <div class="card-title-area">
+            <div class="card-title">古尔曼：苹果将推红色特别版 HomePod mini 2 与 AirPods Max 2</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">结构/工艺/音频/AI/NPU</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-24 转述古尔曼爆料，与此前 HomePod mini 2 已上市的产品节奏衔接</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">重启与 (RED) 合作；推出红色特别版 HomePod mini 2，同步筹备 AirPods Max 2</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">配色与公益联名成为智能音箱的增量卖点，硬件本体不变</li><li data-num="②">AirPods Max 二代延续高端头戴路线，更新重点在接口与芯片</li><li data-num="③">苹果用联名 SKU 延长产品生命周期</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">智能音箱硬件迭代放缓后，苹果转向 SKU 运营，说明该品类的竞争已从功能转向生态与品牌溢价</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">配色工艺（阳极氧化/织物染色）对结构件良率与成本有直接影响，是多配色策略的隐性成本项</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Apple / HomePod mini 2</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-24</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/031/248.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">古尔曼爆料（2026-11-24）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">爆料信息，苹果未确认；AirPods Max 2 的发布时间未定</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 18: 三星 Galaxy Fit4 法国售价曝光：涨价约 14%，预估无缘非接触支付 -->
+      <div class="intel-card intl" id="card-18">
+        <div class="card-header" onclick="toggleCard('card-18')">
+          <div class="card-num">18</div>
+          <div class="card-title-area">
+            <div class="card-title">三星 Galaxy Fit4 法国售价曝光：涨价约 14%，预估无缘非接触支付</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">BMS/电源/生物识别/认证/合规</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-24 引法媒售价信息，与三星把可穿戴重心转向 Fit 产品线的策略一致</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">法国市场售价较上代上涨约 14%；不支持非接触式支付；定位基础手环</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">入门手环砍掉 NFC 支付，用成本换价格带稳定</li><li data-num="②">涨价主要来自存储与传感器成本上行</li><li data-num="③">基础手环与全智能手表的分层进一步拉大</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">在 Galaxy Watch 转为隔年更新的背景下，Fit 系列成为三星可穿戴的走量担当，其减配逻辑反映了入门穿戴的成本压力</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">NFC 与非接触支付涉及安全单元与认证成本，是入门穿戴最早被砍的功能项，对 BOM 优化有直接参考</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Samsung / Galaxy Fit4</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-24</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/031/263.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">Galaxy Fit4 法国售价曝光（2026-11-24）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">售价来自法国渠道泄露，官方未发布；国内是否引入未知</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 19: 三星 Galaxy Z Fold9 Ultra 等三款折叠影像规格曝光：主摄沿用前代方案 -->
+      <div class="intel-card intl" id="card-19">
+        <div class="card-header" onclick="toggleCard('card-19')">
+          <div class="card-num">19</div>
+          <div class="card-title-area">
+            <div class="card-title">三星 Galaxy Z Fold9 Ultra 等三款折叠影像规格曝光：主摄沿用前代方案</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">摄像头/折叠屏/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-24 爆料稿，属工程机阶段信息</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">Fold9 Ultra 及另两款折叠机型影像规格流出；主摄传感器沿用前代方案，未见大底升级</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">折叠旗舰在影像上选择守成，把成本让给铰链与屏幕</li><li data-num="②">主摄不升级意味着算法与光学成为差异点</li><li data-num="③">三机型并行说明三星在折叠线做更细的价格分层</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">折叠屏的影像军备竞赛阶段性降温，说明铰链、折痕与厚度重新成为消费者感知的主战场</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">主摄不换代可释放机身厚度预算，对折叠机的堆叠与散热是利好信号</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Samsung / Galaxy Z Fold9 Ultra</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-24</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/031/244.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">三星三款折叠影像规格曝光（2026-11-24）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">爆料阶段，传感器型号与发布时间未确认</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 20: 消息称 iPhone 18 / 18e / Air 2 明年 3 月发布，屏幕最早下月量产 -->
+      <div class="intel-card intl" id="card-20">
+        <div class="card-header" onclick="toggleCard('card-20')">
+          <div class="card-num">20</div>
+          <div class="card-title-area">
+            <div class="card-title">消息称 iPhone 18 / 18e / Air 2 明年 3 月发布，屏幕最早下月量产</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/BMS/电源/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">供应链</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-19 报道，供应链排产信息与苹果春季发布节奏一致</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">iPhone 18、18e、Air 2 三款计划 2027 年 3 月发布；面板最早于 2026 年 12 月量产</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">面板量产比整机发布提前约 3 个月，是典型的备货倒排节奏</li><li data-num="②">三款机型同期铺开，说明苹果把中端与轻薄线并入同一节奏</li><li data-num="③">面板厂需在 12 月前完成良率爬坡</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">苹果把春季档做成第二个发布高峰，会挤压安卓旗舰的年中窗口，也意味着面板与 memory 的采购节奏整体前移</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">面板量产节点是整机项目倒排的关键锚点，对国内同档产品的排产规划有直接参照意义</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Apple / iPhone 18 系列</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-19</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/029/274.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">iPhone 18 系列发布与面板量产节奏（2026-11-19）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">供应链消息，苹果未确认；18e 的定位与配置待定</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 21: 消息称三星 2029 年存储产能已近售罄，部分客户开抢 2031 年产能 -->
+      <div class="intel-card intl" id="card-21">
+        <div class="card-header" onclick="toggleCard('card-21')">
+          <div class="card-num">21</div>
+          <div class="card-title-area">
+            <div class="card-title">消息称三星 2029 年存储产能已近售罄，部分客户开抢 2031 年产能</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">BMS/电源/SoC/芯片/结构/工艺</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">供应链</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-24 报道，与 11-17 晶圆代工调价、11-23 REDMI 笔记本涨价形成链条</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">2029 年存储产能接近售罄；部分客户已开始锁定 2031 年产能；面向 AI 数据中心与终端双线</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">AI 数据中心挤占 HBM 与先进 NAND 产能，消费终端被迫让位</li><li data-num="②">长约锁单把存储从现货市场推向 3-5 年长约</li><li data-num="③">终端厂商的采购策略从压价转为保供</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">存储从「可议价物料」变成「需要提前数年锁定的战略资源」，会重塑智能终端的 BOM 结构与产品规划周期</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">笔记本/平板的内存与存储配置必须在项目立项期锁定供应，容量规划的自由度显著下降</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Samsung / 存储</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-24</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/031/273.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">三星存储产能售罄报道（2026-11-24）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">消息源为供应链，三星未公开确认具体年份产能分配</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 22: 三星安卓笔记本再曝细节：App 适配键鼠操作，整合手机端 AI 技能 -->
+      <div class="intel-card intl" id="card-22">
+        <div class="card-header" onclick="toggleCard('card-22')">
+          <div class="card-num">22</div>
+          <div class="card-title-area">
+            <div class="card-title">三星安卓笔记本再曝细节：App 适配键鼠操作，整合手机端 AI 技能</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">SoC/芯片/AI/NPU/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-20 爆料，与谷歌 Googlebook 生态推进节奏一致</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">安卓笔记本形态；针对键鼠操作做 App 适配；整合手机端 AI 技能与跨设备协同</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">把手机 App 生态直接搬到笔电，绕开桌面软件适配难题</li><li data-num="②">键鼠映射与窗口管理是安卓笔电的核心工程问题</li><li data-num="③">AI 技能跨设备复用，减少重复开发</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">安卓笔电若跑通，会与 Windows on ARM、ChromeOS 形成三方竞争，笔电的 SoC 选择将不再由 x86 垄断</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">安卓笔电对内存/存储配置与散热的要求接近平板，是「大号平板 + 键盘」架构的延伸，与平板预研高度重叠</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Samsung / Android 笔记本</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-20</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/029/826.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">三星安卓笔记本爆料（2026-11-20）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">爆料阶段，三星未确认产品形态与上市时间</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 23: LG Display 取消 3 万亿韩元 OLED 生产设施投资计划 -->
+      <div class="intel-card intl" id="card-23">
+        <div class="card-header" onclick="toggleCard('card-23')">
+          <div class="card-num">23</div>
+          <div class="card-title-area">
+            <div class="card-title">LG Display 取消 3 万亿韩元 OLED 生产设施投资计划</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/BMS/电源/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">供应链</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-19 报道，官方口径为电视市场增长放缓</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">取消约 3 万亿韩元 OLED 产线投资；主因为大尺寸电视市场需求放缓</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">大尺寸 OLED 扩产按下暂停键，供给增量推迟</li><li data-num="②">产能收缩会推高中大尺寸 OLED 面板价格</li><li data-num="③">笔电 OLED 的供给弹性随之下降</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">面板厂收缩资本开支，意味着笔电与显示器 OLED 的降价节奏会慢于预期，高端笔电的 OLED 渗透率提升受阻</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">笔电 OLED 的供应与价格是高端产品定义的关键变量，投资取消需纳入 2027 年 BOM 假设</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">LG Display</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-19</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/029/550.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">LG Display 取消 OLED 投资（2026-11-19）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">取消的是特定产线投资计划，不代表全面退出；后续是否重启待观察</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 24: JEDEC 预览 DDR6 内存规范：总线宽度提升 50%，模组长度大减 44% -->
+      <div class="intel-card intl" id="card-24">
+        <div class="card-header" onclick="toggleCard('card-24')">
+          <div class="card-num">24</div>
+          <div class="card-title-area">
+            <div class="card-title">JEDEC 预览 DDR6 内存规范：总线宽度提升 50%，模组长度大减 44%</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">BMS/电源/结构/工艺/SoC/芯片</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">技术方案</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-19 报道，JEDEC 规范预览属标准组织公开信息</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">数据总线宽度提升约 50%；模组物理长度减少约 44%；面向下一代笔电与终端平台</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">更宽总线换带宽，同时用更短的模组降低布线长度与信号损耗</li><li data-num="②">模组缩短为主板腾出空间，利于轻薄化</li><li data-num="③">新规范落地通常需要 2-3 年才能进入量产终端</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">DDR6 的物理形态变化会重构主板布局，轻薄笔电与平板的内部堆叠有机会释放新的电池空间</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">内存模组尺寸是主板堆叠的硬约束，规范变化应纳入 2028 年之后的产品架构预研</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">JEDEC / DDR6</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-19</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/029/162.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">JEDEC DDR6 规范预览（2026-11-19）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">仅为规范预览，量产时间与首发平台未定</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 25: 消息称苹果重新评估 OLED 版 iMac：开发进度可能推迟甚至取消 -->
+      <div class="intel-card intl" id="card-25">
+        <div class="card-header" onclick="toggleCard('card-25')">
+          <div class="card-num">25</div>
+          <div class="card-title-area">
+            <div class="card-title">消息称苹果重新评估 OLED 版 iMac：开发进度可能推迟甚至取消</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">显示/OLED/BMS/电源/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-19 报道，与 LG Display 取消 OLED 投资形成供给侧呼应</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">OLED 版 iMac 项目重新评估；可能推迟或直接取消；苹果 OLED 路线转向 MacBook 优先</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">大尺寸 OLED 的成本与寿命仍是桌面产品的障碍</li><li data-num="②">苹果把 OLED 资源集中在笔电，优先解决移动场景的亮度与功耗</li><li data-num="③">桌面产品继续用 mini-LED 过渡</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">苹果的 OLED 节奏决定了整个中大尺寸 OLED 产业链的产能规划，项目推迟会连带影响面板厂的扩产意愿</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">笔电 OLED 的优先序高于桌面，说明移动终端的显示升级仍是主战场，对平板 OLED 路线是正向信号</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Apple / OLED iMac</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-19</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/029/640.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">苹果 OLED iMac 项目评估（2026-11-19）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">供应链传闻，苹果未回应；OLED MacBook 时间表同样未确认</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 26: 消息称台积电等晶圆代工厂调价：涨幅 10% 至逾 20% -->
+      <div class="intel-card intl" id="card-26">
+        <div class="card-header" onclick="toggleCard('card-26')">
+          <div class="card-num">26</div>
+          <div class="card-title-area">
+            <div class="card-title">消息称台积电等晶圆代工厂调价：涨幅 10% 至逾 20%</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/认证/合规/BMS/电源</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">供应链</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-17 报道，与同期 DRAM 涨价、REDMI 笔记本调价构成完整成本链条</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">晶圆代工报价上调，涨幅区间 10% 至逾 20%；覆盖先进制程与成熟制程</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">代工涨价沿产业链传导到 SoC 报价，再传导到整机 BOM</li><li data-num="②">先进制程涨幅更高，旗舰 SoC 成本压力大于中端</li><li data-num="③">厂商应对路径只有三条：涨价、降配、延长平台周期</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">代工与存储同时涨价，意味着 2027 年智能终端的成本模型必须重算；平台生命周期拉长会成为行业常态</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">SoC 选型需把「平台可用年限」纳入评估，避免单代平台摊销不足导致成本失控</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">台积电 / 晶圆代工</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-17</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/265.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">晶圆代工调价报道（2026-11-17）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">消息源为供应链，台积电未公开确认具体涨幅与生效时间</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 27: Meta 启动 Quest 平台 3D 电影销售与租赁：片库当前 150 部 -->
+      <div class="intel-card intl" id="card-27">
+        <div class="card-header" onclick="toggleCard('card-27')">
+          <div class="card-num">27</div>
+          <div class="card-title-area">
+            <div class="card-title">Meta 启动 Quest 平台 3D 电影销售与租赁：片库当前 150 部</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">显示/OLED/音频/AI/NPU</span>
+              <span class="stars">★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">进展更新</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-20 报道，属 Meta 官方商店更新</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">Quest 商店上线 3D 电影销售/租赁；首期片库 150 部</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">3D 电影是头显少数能体现沉浸优势的内容形态</li><li data-num="②">内容侧补齐比硬件升级更能拉动使用时长</li><li data-num="③">租赁模式降低用户尝试门槛</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">头显的瓶颈在内容而非算力，Meta 用片库扩容换留存，说明 XR 硬件的下一步升级要等内容的商业闭环跑通</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">3D 视频解码与显示时序对头显的显示链路与散热提出持续负载要求，是硬件规格的实际约束</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Meta / Quest</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-20</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/029/818.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">Meta Quest 3D 电影商店（2026-11-20）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">仅限部分市场；片源为 2D 转 3D 还是原生 3D 未说明</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 28: Grado 推出开放式头戴耳机 GW200：支持 aptX Lossless -->
+      <div class="intel-card intl" id="card-28">
+        <div class="card-header" onclick="toggleCard('card-28')">
+          <div class="card-num">28</div>
+          <div class="card-title-area">
+            <div class="card-title">Grado 推出开放式头戴耳机 GW200：支持 aptX Lossless</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">音频/无线通信/结构/工艺</span>
+              <span class="stars">★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-18 报道，参数为官方规格</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">开放式头戴形态；支持 aptX Lossless 无损蓝牙传输；Grado 首款无线开放式头戴</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">开放式声学结构换取声场与通透感，代价是隔音与漏音</li><li data-num="②">aptX Lossless 需要稳定的高带宽链路，对天线设计提出更高要求</li><li data-num="③">传统 HiFi 品牌向无线化迁移的典型样本</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">老牌 HiFi 厂商进入无损无线赛道，说明编解码带宽已不再是无线音频的音质瓶颈，瓶颈转移到声学与供电</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">开放式 + 无损无线的功耗与天线共存问题，是可穿戴音频 SoC 选型的重要约束</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Grado / GW200</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-18</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/686.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">Grado GW200 发布（2026-11-18）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">未公布单元尺寸、续航与售价；aptX Lossless 需搭配支持机型</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 29: 日本运营商 KDDI 时隔 8 年发布 INFOBAR ZERO：刻意砍掉网页浏览与社交 -->
+      <div class="intel-card intl" id="card-29">
+        <div class="card-header" onclick="toggleCard('card-29')">
+          <div class="card-num">29</div>
+          <div class="card-title-area">
+            <div class="card-title">日本运营商 KDDI 时隔 8 年发布 INFOBAR ZERO：刻意砍掉网页浏览与社交</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/结构/工艺/认证/合规</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-18 报道，参数为 KDDI 官方发布信息</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">KDDI 时隔 8 年重启 INFOBAR 系列；产品刻意限制网页浏览与社交媒体；面向极简通信场景</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">用软件白名单替代硬件减法，做「反智能机」的差异化</li><li data-num="②">极简定位对 SoC 与屏幕规格要求低，可复用成熟平台</li><li data-num="③">运营商主导定义硬件，绑定通信资费</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">反智能机在日本形成稳定细分，说明「减法产品」有真实需求，对国内老年机/学生机的产品定义是另一种思路</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">低规格平台 + 长生命周期的组合，考验的是供应链的长期供货能力而非性能设计</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">KDDI / INFOBAR ZERO</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-18</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/666.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">KDDI INFOBAR ZERO 发布（2026-11-18）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">日本本土运营商定制机，不在国内销售；具体配置未完整披露</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 30: 夏普发布 AQUOS sense11：骁龙 7s Gen 3 + 240Hz OLED 面板 -->
+      <div class="intel-card intl" id="card-30">
+        <div class="card-header" onclick="toggleCard('card-30')">
+          <div class="card-num">30</div>
+          <div class="card-title-area">
+            <div class="card-title">夏普发布 AQUOS sense11：骁龙 7s Gen 3 + 240Hz OLED 面板</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/SoC/芯片/认证/合规</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11-17 报道，参数为夏普官方规格</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">高通骁龙 7s Gen 3；240Hz OLED 面板；日本市场机型</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">中端芯片配 240Hz 高刷 OLED，把刷新率做成日系机的差异化</li><li data-num="②">高刷对 DDIC 与散热提出更高要求</li><li data-num="③">日系厂商倾向以显示规格而非算力定位产品</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">240Hz 在中端机上出现，说明高刷面板的成本已下探到中端，刷新率将不再是旗舰专属标签</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">高刷 OLED 的功耗与 DDIC 成本是终端定义时的关键取舍，中端机型需重新核算续航预算</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Sharp / AQUOS sense11</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-17</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/028/100.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">夏普 AQUOS sense11 发布（2026-11-17）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">未公布电池容量与售价；240Hz 为面板规格，实际可用刷新率待实测</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+  </div>
+
+</div>
+<script>
+function toggleCard(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains('expanded')) { el.classList.remove('expanded'); }
+  else { el.classList.add('expanded'); }
+}
+</script>
+</body>
+</html>
