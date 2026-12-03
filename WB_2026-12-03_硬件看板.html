@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能终端硬件情报日报 · 2026-12-03</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --card-bg: #fff; --border: #e4e7ed;
+    --text: #303133; --text-secondary: #606266; --text-tertiary: #909399;
+    --primary: #409eff; --success: #67c23a; --warning: #e6a23c; --danger: #f56c6c; --info: #909399;
+    --tag-a: #67c23a; --tag-b: #409eff; --tag-c: #e6a23c; --tag-d: #f56c6c; --tag-e: #aa55ff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06); --shadow-hover: 0 4px 20px rgba(0,0,0,0.1); --radius: 10px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:20px; }
+  .container { max-width:1200px; margin:0 auto; }
+  .header { background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); color:#fff; border-radius:var(--radius); padding:28px 32px; margin-bottom:20px; box-shadow:var(--shadow); }
+  .header h1 { font-size:24px; margin-bottom:8px; }
+  .header .subtitle { font-size:14px; opacity:0.9; }
+  .header .meta { display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  .meta-badge { background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.3); border-radius:20px; padding:4px 14px; font-size:13px; }
+  .stats-bar { display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+  .stat-item { background:var(--card-bg); border-radius:var(--radius); padding:14px 20px; box-shadow:var(--shadow); flex:1; min-width:140px; text-align:center; }
+  .stat-num { font-size:22px; font-weight:700; color:var(--primary); }
+  .stat-label { font-size:12px; color:var(--text-tertiary); margin-top:4px; }
+  .dim-panel { background:var(--card-bg); border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; box-shadow:var(--shadow); }
+  .dim-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .dim-title { font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .dim-title::before { content:''; width:4px; height:18px; background:var(--success); border-radius:2px; }
+  .dim-counter { font-size:14px; color:var(--text-secondary); }
+  .dim-counter .dim-num { font-size:18px; font-weight:600; color:var(--success); }
+  .dim-counter .dim-total { color:var(--text-tertiary); }
+  .dim-bar { width:100%; height:8px; background:#f0f2f5; border-radius:4px; margin-bottom:16px; overflow:hidden; }
+  .dim-bar-fill { height:100%; background:linear-gradient(90deg,#67c23a,#95d475); border-radius:4px; transition:width 0.5s; }
+  .dim-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .dim-chip { padding:8px 12px; border-radius:8px; font-size:13px; font-weight:500; display:flex; justify-content:space-between; align-items:center; }
+  .dim-chip.on { background:#f0f9eb; border:1px solid #c2e7b0; color:#67c23a; }
+  .dim-chip.off { background:#f5f7fa; border:1px solid #e4e7ed; color:#c0c4cc; }
+  .dim-chip .dim-count { font-size:11px; opacity:0.7; font-weight:400; }
+  .summary-section { background:var(--card-bg); border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; box-shadow:var(--shadow); }
+  .section-title { font-size:16px; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .section-title::before { content:''; width:4px; height:18px; background:var(--primary); border-radius:2px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead th { background:#f0f2f5; padding:10px 12px; text-align:left; font-weight:600; color:var(--text-secondary); border-bottom:2px solid var(--border); white-space:nowrap; }
+  tbody td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tbody tr:hover { background:#f5f7fa; }
+  tbody tr:last-child td { border-bottom:none; }
+  .td-title { font-weight:600; color:var(--text); }
+  .td-region { font-size:12px; font-weight:600; padding:2px 8px; border-radius:4px; white-space:nowrap; }
+  .region-cn { background:#ecf5ff; color:#409eff; }
+  .region-intl { background:#fdf6ec; color:#e6a23c; }
+  .source-tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:12px; white-space:nowrap; }
+  .source-a { background:#f0f9eb; color:var(--tag-a); border:1px solid #c2e7b0; }
+  .source-b { background:#ecf5ff; color:var(--tag-b); border:1px solid #b3d8ff; }
+  .source-c { background:#fdf6ec; color:var(--tag-c); border:1px solid #f5dab1; }
+  .source-d { background:#fef0f0; color:var(--tag-d); border:1px solid #fbc4c4; }
+  .source-e { background:#f3f0ff; color:var(--tag-e); border:1px solid #d3c2ff; }
+  .status-tag { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px; white-space:nowrap; margin-left:8px; }
+  .td-status .status-tag { margin-left:0; font-size:10px; padding:1px 6px; }
+  .status-coming { background:#ecf5ff; color:#409eff; border:1px solid #b3d8ff; }
+  .status-released { background:#f0f9eb; color:#67c23a; border:1px solid #c2e7b0; }
+  .status-progress { background:#f4f4f5; color:#909399; border:1px solid #e4e7ed; }
+  .intel-section { margin-bottom:24px; }
+  .intel-cards { display:grid; grid-template-columns:1fr; gap:16px; }
+  .intel-card { background:var(--card-bg); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; transition:box-shadow 0.3s; border-left:4px solid var(--primary); }
+  .intel-card.cn { border-left-color:var(--tag-b); }
+  .intel-card.intl { border-left-color:var(--tag-c); }
+  .intel-card:hover { box-shadow:var(--shadow-hover); }
+  .card-header { padding:16px 20px; cursor:pointer; display:flex; align-items:flex-start; gap:12px; user-select:none; }
+  .card-num { flex-shrink:0; width:28px; height:28px; border-radius:50%; background:#f0f2f5; color:var(--text-secondary); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+  .intel-card.cn .card-num { background:#ecf5ff; color:var(--tag-b); }
+  .intel-card.intl .card-num { background:#fdf6ec; color:var(--tag-c); }
+  .card-title-area { flex:1; }
+  .card-title { font-size:15px; font-weight:600; color:var(--text); margin-bottom:6px; }
+  .card-badges { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .card-badges .stars { font-size:12px; color:var(--warning); letter-spacing:1px; }
+  .card-domain { font-size:12px; color:var(--text-tertiary); background:#f5f7fa; padding:2px 8px; border-radius:4px; }
+  .card-toggle { flex-shrink:0; color:var(--text-tertiary); font-size:14px; transition:transform 0.3s; margin-top:4px; }
+  .intel-card.expanded .card-toggle { transform:rotate(180deg); }
+  .card-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+  .intel-card.expanded .card-body { max-height:3000px; }
+  .card-content { padding:0 20px 18px 20px; border-top:1px solid var(--border); padding-top:16px; }
+  .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; }
+  .field { display:flex; flex-direction:column; gap:4px; }
+  .field.full { grid-column:1 / -1; }
+  .field-label { font-size:12px; font-weight:600; color:var(--text-tertiary); letter-spacing:0.5px; }
+  .field-value { font-size:13px; color:var(--text-secondary); line-height:1.7; }
+  .field-value a { color:var(--primary); text-decoration:none; word-break:break-all; }
+  .field-value a:hover { text-decoration:underline; }
+  .field-value .tech-list { padding-left:0; list-style:none; }
+  .field-value .tech-list li { padding:2px 0; padding-left:18px; position:relative; }
+  .field-value .tech-list li::before { content:attr(data-num); position:absolute; left:0; font-weight:700; color:var(--primary); }
+  @media (max-width:768px) { .field-grid { grid-template-columns:1fr; } .dim-grid { grid-template-columns:repeat(2,1fr); } table { font-size:12px; } thead th,tbody td { padding:8px 6px; } }
+
+  html { scroll-behavior: smooth; }
+  .td-title a { color: inherit; text-decoration: none; }
+  .td-title a:hover { color: var(--primary); text-decoration: underline; }
+  .top-signals-panel { background:var(--card-bg); border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; box-shadow:var(--shadow); }
+  .top-signals-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .top-signals-title { font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .top-signals-title::before { content:''; width:4px; height:18px; background:var(--warning); border-radius:2px; }
+  .top-signals-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  .signal-card { background:linear-gradient(135deg,#f5f7fa,#fafafa); border-radius:8px; padding:12px 14px; border-left:3px solid var(--success); transition:box-shadow 0.3s; }
+  .signal-card:hover { box-shadow:var(--shadow-hover); }
+  .signal-card .sig-rank { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:var(--success); border-radius:50%; width:18px; height:18px; text-align:center; line-height:18px; margin-right:6px; }
+  .signal-card .sig-title { font-size:13px; font-weight:600; color:var(--text); line-height:1.4; }
+  .signal-card .sig-tags { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:4px; margin-top:6px; }
+  .signal-card .sig-dim { font-size:11px; background:#f0f9eb; color:#67c23a; border-radius:4px; padding:1px 6px; }
+  .signal-card .sig-stars { font-size:12px; color:#e6a23c; }
+  .signal-card .sig-key { font-size:11px; color:var(--text-secondary); line-height:1.5; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>智能终端硬件情报日报 · 2026-12-03</h1>
+    <div class="subtitle">采集口径：8类智能终端（平板/手机/智能手表/AR-VR眼镜/无线充/智能音箱/笔记本电脑/AI耳机·耳穿戴） | 搜索窗口60天 | 国内15条 + 国际15条</div>
+    <div class="meta">
+      <span class="meta-badge">总情报 30条</span>
+      <span class="meta-badge">国内 15条</span>
+      <span class="meta-badge">国际 15条</span>
+      <span class="meta-badge">信源 A-E级</span>
+      <span class="meta-badge">搜索窗口 60天</span>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">30</div><div class="stat-label">总情报数</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">A级信源</div></div>
+    <div class="stat-item"><div class="stat-num">22</div><div class="stat-label">B级信源</div></div>
+    <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">覆盖产品类别</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">五星条数</div></div>
+  </div>
+
+  <!-- Dimension Coverage Panel -->
+  <div class="dim-panel">
+    <div class="dim-header">
+      <div class="dim-title">技术维度覆盖面板</div>
+      <div class="dim-counter"><span class="dim-num">14</span><span class="dim-total"> / 16 维度</span></div>
+    </div>
+    <div class="dim-bar"><div class="dim-bar-fill" style="width:87.50%"></div></div>
+    <div class="dim-grid">
+      <div class="dim-chip on">SoC/芯片 <span class="dim-count">15条</span></div><div class="dim-chip on">显示/OLED <span class="dim-count">11条</span></div><div class="dim-chip on">电池/快充 <span class="dim-count">8条</span></div><div class="dim-chip on">散热 <span class="dim-count">5条</span></div><div class="dim-chip on">无线通信 <span class="dim-count">8条</span></div><div class="dim-chip on">音频 <span class="dim-count">5条</span></div><div class="dim-chip on">摄像头 <span class="dim-count">2条</span></div><div class="dim-chip on">结构/工艺 <span class="dim-count">8条</span></div><div class="dim-chip on">传感器 <span class="dim-count">6条</span></div><div class="dim-chip on">手写笔/触控 <span class="dim-count">2条</span></div><div class="dim-chip on">生物识别 <span class="dim-count">3条</span></div><div class="dim-chip on">AI/NPU <span class="dim-count">12条</span></div><div class="dim-chip off">马达/触觉 <span class="dim-count">0条</span></div><div class="dim-chip off">折叠屏 <span class="dim-count">0条</span></div><div class="dim-chip on">BMS/电源 <span class="dim-count">1条</span></div><div class="dim-chip on">认证/合规 <span class="dim-count">7条</span></div>
+    </div>
+  </div>
+
+  <!-- Top 5 Key Signals -->
+  <div class="top-signals-panel">
+    <div class="top-signals-header">
+      <div class="top-signals-title">今日重点信号 Top 5</div>
+      <div style="font-size:12px;color:var(--text-tertiary);">排序：星级降序→信源等级→状态优先→时间倒序</div>
+    </div>
+    <div class="top-signals-grid">
+            <div class="signal-card">
+        <div><span class="sig-rank">1</span><span class="sig-title">小米 18 标准版影像官宣：双两亿徕卡 + 首颗国产 22nm 两亿传感器光影猎人 960，15EV 高动态</span></div>
+        <div class="sig-tags"><span class="sig-dim">摄像头</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">双两亿徕卡影像；首颗国产 22nm 两亿传感器光影猎人 960；15EV 高动态范围；全焦段 25MP + 动态照片直出</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">2</span><span class="sig-title">2026 世界 AI 耳机大会今日深圳开幕：21 位嘉宾 + 28 家参展商 + 16 款 AI 耳机新品展示</span></div>
+        <div class="sig-tags"><span class="sig-dim">AI/NPU</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">12 月 3 日 9:00-18:00 深圳科兴科学园；21 位企业嘉宾（CESI、星闪联盟、蓝牙 SIG、高通、海思、</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">3</span><span class="sig-title">Nothing 详解 Ear (note) 配套 App Essential：5 米超级麦克风 + AI 转录 + MCP 连接器</span></div>
+        <div class="sig-tags"><span class="sig-dim">AI/NPU</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">超级麦克风可录 5 米外清晰音频；自动转录 + 说话人识别区分发言者；会前自动生成简报、同步日历；MCP 连接器可将数据</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">4</span><span class="sig-title">华为 WATCH Air 全球发布：6.9mm 钛合金 + 蓝宝石 + 1.92 英寸 3500nit LTPO，12 月 10 日海外发布</span></div>
+        <div class="sig-tags"><span class="sig-dim">结构/工艺</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">43.1×39.2×6.9mm、约 27g（不含表带）；钛合金 unibody + 蓝宝石表镜；1.92 英寸 LTPO</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">5</span><span class="sig-title">华为 MatePad Pro 2026 海外发布：4.7mm 机身 + 12 英寸 144Hz OLED + 麒麟 T93 + 10400mAh</span></div>
+        <div class="sig-tags"><span class="sig-dim">结构/工艺</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">4.7mm 金属 unibody、约 439g；12 英寸柔性 OLED，3036×1952、3:2、144Hz、160</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Table -->
+  <div class="summary-section">
+    <div class="section-title">今日概要表</div>
+    <table>
+      <thead><tr><th>#</th><th>标题</th><th>区域</th><th>领域</th><th>上市状态</th><th>信源</th><th>时间</th><th>重要度</th></tr></thead>
+      <tbody>
+<tr><td>1</td><td class="td-title"><a href="#card-1">小米 18 标准版影像官宣：双两亿徕卡 + 首颗国产 22nm 两亿传感器光影猎人 960，15EV 高动态</a></td><td><span class="td-region region-cn">国内</span></td><td>摄像头/SoC/芯片/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-03</td><td>★★★★</td></tr>
+<tr><td>2</td><td class="td-title"><a href="#card-2">麦芒 50 官宣 12 月 3 日发布：8800mAh 电池 + 麒麟 8020 + HarmonyOS，HUAWEI 标回归</a></td><td><span class="td-region region-cn">国内</span></td><td>电池/快充/SoC/芯片/认证/合规</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★</td></tr>
+<tr><td>3</td><td class="td-title"><a href="#card-3">2026 世界 AI 耳机大会今日深圳开幕：21 位嘉宾 + 28 家参展商 + 16 款 AI 耳机新品展示</a></td><td><span class="td-region region-cn">国内</span></td><td>AI/NPU/音频/无线通信/传感器</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★★</td></tr>
+<tr><td>4</td><td class="td-title"><a href="#card-4">机械革命无界 14X 三款轻薄本上架：锐龙 AI 9 H 365 / H 449 / 8845HS，12 月 7 日开售</a></td><td><span class="td-region region-cn">国内</span></td><td>SoC/芯片/AI/NPU/显示/OLED/散热</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-01</td><td>★★★</td></tr>
+<tr><td>5</td><td class="td-title"><a href="#card-5">联想来酷 FlowClip 耳夹耳机：恒玄旗舰芯片 + 12mm 双磁钛动圈 + 亚秒级 AI 同传，499 元</a></td><td><span class="td-region region-cn">国内</span></td><td>音频/AI/NPU/SoC/芯片/无线通信</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-01</td><td>★★★</td></tr>
+<tr><td>6</td><td class="td-title"><a href="#card-6">iQOO 新机跑分曝光：骁龙 8 Gen5 + 单核 2316/多核 8637，疑似 iQOO 16R</a></td><td><span class="td-region region-cn">国内</span></td><td>SoC/芯片/AI/NPU</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-11-29</td><td>★★</td></tr>
+<tr><td>7</td><td class="td-title"><a href="#card-7">小米 REDMI Turbo 6 系列通过 3C 认证：MDY-18-EW 适配器支持 100W 有线快充</a></td><td><span class="td-region region-cn">国内</span></td><td>电池/快充/认证/合规</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-28</td><td>★★</td></tr>
+<tr><td>8</td><td class="td-title"><a href="#card-8">华为 MatePad 系列推送 HarmonyOS 7.0.0.130：实装 AI 快捷栏与多屏协同解锁</a></td><td><span class="td-region region-cn">国内</span></td><td>AI/NPU/手写笔/触控/无线通信</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★</td></tr>
+<tr><td>9</td><td class="td-title"><a href="#card-9">酷态科 10 Ultra 充电器确认低压设备损坏隐患：OTA 修复固件推送 + 退货退款补偿方案</a></td><td><span class="td-region region-cn">国内</span></td><td>BMS/电源/认证/合规/散热</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-29</td><td>★★★</td></tr>
+<tr><td>10</td><td class="td-title"><a href="#card-10">CounterPoint：京东方若合并维信诺，AMOLED 面板份额将达约 32% 跃居全球第二</a></td><td><span class="td-region region-cn">国内</span></td><td>显示/OLED/结构/工艺</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-c">C</span></td><td>2026-11-28</td><td>★★★</td></tr>
+<tr><td>11</td><td class="td-title"><a href="#card-11">机械革命无界 16 SE 至尊版上架：酷睿 i5-13420H + 16 英寸 100% sRGB + 1.6kg，4499 元</a></td><td><span class="td-region region-cn">国内</span></td><td>SoC/芯片/显示/OLED/散热</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★</td></tr>
+<tr><td>12</td><td class="td-title"><a href="#card-12">联想昭阳 K11/K12 商用平板中国市场发布：K12 12.7 英寸 2.9K 144Hz + 天玑 8300 + 10200mAh</a></td><td><span class="td-region region-cn">国内</span></td><td>显示/OLED/SoC/芯片/电池/快充/手写笔/触控</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-01</td><td>★★★</td></tr>
+<tr><td>13</td><td class="td-title"><a href="#card-13">七彩虹 S103 灵印 100W 三口充电器上市：支持苹果 AVS 快充 + 秒识 iPhone 机型</a></td><td><span class="td-region region-cn">国内</span></td><td>电池/快充/认证/合规/无线通信</td><td class="td-status"></td><td><span class="source-tag source-c">C</span></td><td>2026-12-01</td><td>★★★</td></tr>
+<tr><td>14</td><td class="td-title"><a href="#card-14">安克 160W 六合一胶囊桌面充电站上架：4C+2A + 2 英寸彩屏 + 昼夜护机时段</a></td><td><span class="td-region region-cn">国内</span></td><td>电池/快充/AI/NPU/传感器</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-01</td><td>★★★</td></tr>
+<tr><td>15</td><td class="td-title"><a href="#card-15">联想 ThinkBook 14/16 G10 IWC 商用本发布：第 3 代酷睿 Wildcat Lake，1.39kg 起</a></td><td><span class="td-region region-cn">国内</span></td><td>SoC/芯片/生物识别/无线通信</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-11-29</td><td>★★★</td></tr>
+<tr><td>16</td><td class="td-title"><a href="#card-16">一加 Pad Go 2r 跑分曝光：Helio G99 + 6GB + 安卓 17，1600×2400 屏，12 月 9 日印度发布</a></td><td><span class="td-region region-intl">国际</span></td><td>SoC/芯片/显示/OLED/认证/合规</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-12-03</td><td>★★</td></tr>
+<tr><td>17</td><td class="td-title"><a href="#card-17">索尼发布 UAB-C200 紧凑型解码器：PCM 384kHz/32bit + Walkman 音频技术下放手机/平板/PC，34.99 欧元</a></td><td><span class="td-region region-intl">国际</span></td><td>音频/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-03</td><td>★★★</td></tr>
+<tr><td>18</td><td class="td-title"><a href="#card-18">消息称苹果新款 13 英寸 iPad Air 的 OLED 屏由三星显示独供，京东方仅争 11 英寸</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★</td></tr>
+<tr><td>19</td><td class="td-title"><a href="#card-19">三星 Galaxy Fit4 电池认证：额定 230mAh 较 Fit3 提升 15%，蓝牙 5.4 + 心率血氧</a></td><td><span class="td-region region-intl">国际</span></td><td>电池/快充/传感器/认证/合规</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★</td></tr>
+<tr><td>20</td><td class="td-title"><a href="#card-20">三星 Exynos 2700 芯片 AI 算力曝光：GeekBench AI 量化 7347 分，较 2600 最多高约 35%</a></td><td><span class="td-region region-intl">国际</span></td><td>SoC/芯片/AI/NPU</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-12-02</td><td>★★★</td></tr>
+<tr><td>21</td><td class="td-title"><a href="#card-21">三星 Galaxy S27 系列影像规格曝光：Ultra 砍 3x 长焦改横向矩阵，前摄或升至 1600 万</a></td><td><span class="td-region region-intl">国际</span></td><td>摄像头/AI/NPU/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-12-02</td><td>★★</td></tr>
+<tr><td>22</td><td class="td-title"><a href="#card-22">传高通下代骁龙 X PC 芯片 Kydal 采用台积电 2nm：2027 骁龙峰会发布，现面临散热问题</a></td><td><span class="td-region region-intl">国际</span></td><td>SoC/芯片/散热/AI/NPU</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-12-02</td><td>★★</td></tr>
+<tr><td>23</td><td class="td-title"><a href="#card-23">Nothing 详解 Ear (note) 配套 App Essential：5 米超级麦克风 + AI 转录 + MCP 连接器</a></td><td><span class="td-region region-intl">国际</span></td><td>AI/NPU/音频/无线通信/传感器</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-01</td><td>★★★★</td></tr>
+<tr><td>24</td><td class="td-title"><a href="#card-24">华为 WATCH Air 全球发布：6.9mm 钛合金 + 蓝宝石 + 1.92 英寸 3500nit LTPO，12 月 10 日海外发布</a></td><td><span class="td-region region-intl">国际</span></td><td>结构/工艺/显示/OLED/生物识别/传感器</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-01</td><td>★★★★</td></tr>
+<tr><td>25</td><td class="td-title"><a href="#card-25">苹果 iPhone 18e 机模首曝：有望首次配备灵动岛，终结刘海屏历史</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/生物识别/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-12-01</td><td>★★</td></tr>
+<tr><td>26</td><td class="td-title"><a href="#card-26">OPPO 海外推出 Pad 6 F 平板：12.6 英寸 90Hz LCD + Helio G200-Ultra + 11000mAh/45W + 4G</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/SoC/芯片/电池/快充/无线通信</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★</td></tr>
+<tr><td>27</td><td class="td-title"><a href="#card-27">华为 MatePad Pro 2026 海外发布：4.7mm 机身 + 12 英寸 144Hz OLED + 麒麟 T93 + 10400mAh</a></td><td><span class="td-region region-intl">国际</span></td><td>结构/工艺/显示/OLED/SoC/芯片/电池/快充</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★★</td></tr>
+<tr><td>28</td><td class="td-title"><a href="#card-28">PICO Space Pro 头显正式发布：264g + 双眼 8K 级 Micro-OLED + 105° FOV + 骁龙至尊空间计算，15999 元</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/SoC/芯片/传感器/散热</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★★</td></tr>
+<tr><td>29</td><td class="td-title"><a href="#card-29">Anthropic 发布 Apple Watch 版 Claude：默认语音模式 + 表盘快捷启动 + 上下文续聊</a></td><td><span class="td-region region-intl">国际</span></td><td>AI/NPU/音频/无线通信</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★</td></tr>
+<tr><td>30</td><td class="td-title"><a href="#card-30">英伟达 RTX Spark 笔记本支持安装 Linux：首批适配 Ubuntu 与 Omarchy（AI 原生发行版）</a></td><td><span class="td-region region-intl">国际</span></td><td>SoC/芯片/AI/NPU/认证/合规</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-02</td><td>★★★</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Domestic Intelligence -->
+  <div class="intel-section">
+    <div class="section-title">一、国内情报（15条）</div>
+      <div class="intel-cards">
+<!-- Card 1: 小米 18 标准版影像官宣：双两亿徕卡 + 首颗国产 22nm 两亿传感器光影猎人 960，15EV 高动态 -->
+      <div class="intel-card cn expanded" id="card-1">
+        <div class="card-header" onclick="toggleCard('card-1')">
+          <div class="card-num">1</div>
+          <div class="card-title-area">
+            <div class="card-title">小米 18 标准版影像官宣：双两亿徕卡 + 首颗国产 22nm 两亿传感器光影猎人 960，15EV 高动态</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">摄像头/SoC/芯片/结构/工艺</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">官方预热</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 3 日小米影像沟通会现场报道，与卢伟冰本月发布预告、雷军回应催更形成连续预热链。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">双两亿徕卡影像；首颗国产 22nm 两亿传感器光影猎人 960；15EV 高动态范围；全焦段 25MP + 动态照片直出；自主光学设计，Deco 微凸起与背屏无缝衔接</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">首发国产 22nm 工艺两亿像素传感器光影猎人 960，标志国产 CMOS 进入 2 亿像素高动态主摄区间。</li><li data-num="②">15EV 高动态范围与全焦段 25MP 直出，强化影像端侧算力与多帧融合。</li><li data-num="③">自主光学设计令 Deco 微凸起，兼顾大底与机身一体性。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">标准版首次搭载双两亿徕卡与国产 2 亿像素主摄，反映国产图像传感器在旗舰主摄的替代进程加速。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">国产 CMOS 主摄的规格与供应链选择，是手机影像 BOM 与竞品对标的关键变量。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">小米 / 小米 18 标准版</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-03</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/036/105.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">小米 18 标准版手机搭载双两亿徕卡影像，Deco 微凸起（2026-12-03）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">沟通会官方口径，B 级 4 星；影像规格明确但未公布完整价格，状态为即将上市。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 2: 麦芒 50 官宣 12 月 3 日发布：8800mAh 电池 + 麒麟 8020 + HarmonyOS，HUAWEI 标回归 -->
+      <div class="intel-card cn" id="card-2">
+        <div class="card-header" onclick="toggleCard('card-2')">
+          <div class="card-num">2</div>
+          <div class="card-title-area">
+            <div class="card-title">麦芒 50 官宣 12 月 3 日发布：8800mAh 电池 + 麒麟 8020 + HarmonyOS，HUAWEI 标回归</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">电池/快充/SoC/芯片/认证/合规</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品官宣</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日援引天翼终端预热，与 11-30 麦芒 50 海报曝光（麒麟 8020）串成连续信号。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">8800mAh 电池；麒麟 8020 处理器；HarmonyOS 系统；星辰防诈功能；黑/白/红配色；HUAWEI 标识回归</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">8800mAh 超大电池下探千元级长续航机型，硅碳负极能量密度上探。</li><li data-num="②">搭载麒麟 8020 + HarmonyOS，国产芯片与操作系统在运营商渠道下沉。</li><li data-num="③">HUAWEI 标识回归强化品牌背书与渠道辨识度。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">运营商定制机引入麒麟平台与大电池，反映国产 SoC 与鸿蒙生态向大众价位段渗透。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">大电池 + 低端国产 SoC 的组合对成本 BOM 与续航体验取舍有参考价值。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">中国电信天翼终端 / 麦芒 50</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/036/005.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">麦芒 50 官宣 12 月 3 日发布：8800mAh 电池、HarmonyOS 系统（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官宣预热稿，B 级 3 星；发布日即 12-03，标即将上市。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 3: 2026 世界 AI 耳机大会今日深圳开幕：21 位嘉宾 + 28 家参展商 + 16 款 AI 耳机新品展示 -->
+      <div class="intel-card cn" id="card-3">
+        <div class="card-header" onclick="toggleCard('card-3')">
+          <div class="card-num">3</div>
+          <div class="card-title-area">
+            <div class="card-title">2026 世界 AI 耳机大会今日深圳开幕：21 位嘉宾 + 28 家参展商 + 16 款 AI 耳机新品展示</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">AI/NPU/音频/无线通信/传感器</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">行业大会</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">我爱音频网官方 12 月 2 日议程/展商全揭晓文与官方公众号邀请函一致，与 11-30 前瞻稿串联。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">12 月 3 日 9:00-18:00 深圳科兴科学园；21 位企业嘉宾（CESI、星闪联盟、蓝牙 SIG、高通、海思、楼氏、物奇微、京东、讯飞、安克、Syntiant、腾讯音乐等）；28 家参展；16 款 AI 耳机新品展示专区；12 款产品拆解区</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">大会议题覆盖音频标准化、星闪音频、蓝牙赋能、端侧主控平台、Always-on AI、TME Connect 高品质传输。</li><li data-num="②">16 款 AI 耳机新品集中展示，涉及韶音、讯飞、光帆、时空壶、漫步者、Cleer、安克、千问、有道、倍思等。</li><li data-num="③">物奇微端侧主控集成 RISC-V + 存算一体 NPU + DSP，国产替代供应链成型。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">AI 耳机产业链在端侧算力、声学算法、大模型适配与无线连接上集中亮相，是判断赛道技术路线与产品形态的关键窗口。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">独立算力耳穿戴与端侧音频 AI 是 AI 终端范式的重要分支，对自研 vs 外采决策有直接参考。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">我爱音频网 52audio / AI AUDIO 2026 世界 AI 耳机大会</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.52audio.com/archives/1796183471809.html" target="_blank">我爱音频网</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">28 家参展厂商全揭晓 2026 世界 AI 耳机大会即将开幕（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">主办方议程稿，准一手信源，B 级 4 星；大会 12-03 当天举行，标即将上市/进行中。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 4: 机械革命无界 14X 三款轻薄本上架：锐龙 AI 9 H 365 / H 449 / 8845HS，12 月 7 日开售 -->
+      <div class="intel-card cn" id="card-4">
+        <div class="card-header" onclick="toggleCard('card-4')">
+          <div class="card-num">4</div>
+          <div class="card-title-area">
+            <div class="card-title">机械革命无界 14X 三款轻薄本上架：锐龙 AI 9 H 365 / H 449 / 8845HS，12 月 7 日开售</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/AI/NPU/显示/OLED/散热</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品上架</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 1 日援引电商平台商品页，三款配置与开售日期明确。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">锐龙 AI 9 H 365 / 锐龙 7 H 449 / 锐龙 7 8845HS 斗战版；全金属 1.45kg、80Whr、并联双热管+双风扇、支持 96GB 内存 + 8TB 存储；高配 2880×1800 120Hz 500nits 100% sRGB；AI 9 H 365 国补到手 5099.15 元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">锐龙 AI 9 H 365（含 NPU）进入 1.45kg 轻薄本，端侧 AI 算力下探。</li><li data-num="②">2880×1800 120Hz 500nits 高色域屏配 80Whr 大电池。</li><li data-num="③">96GB 内存 + 8TB 存储扩展能力面向创作与开发场景。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">AI PC 平台（锐龙 AI 9）与高刷大电池组合下探 5000 元档，加速 AI PC 普及。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">NPU 算力、屏幕与续航的平衡是 AI PC 产品定义的核心取舍。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">机械革命 / 无界 14X 系列</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-01</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/034/871.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">机械革命上新三款无界 14X 轻薄本：H 365、H 449、8845HS 斗战版（2026-12-01）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">电商上架稿，B 级 3 星；12-07 开售标即将上市。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 5: 联想来酷 FlowClip 耳夹耳机：恒玄旗舰芯片 + 12mm 双磁钛动圈 + 亚秒级 AI 同传，499 元 -->
+      <div class="intel-card cn" id="card-5">
+        <div class="card-header" onclick="toggleCard('card-5')">
+          <div class="card-num">5</div>
+          <div class="card-title-area">
+            <div class="card-title">联想来酷 FlowClip 耳夹耳机：恒玄旗舰芯片 + 12mm 双磁钛动圈 + 亚秒级 AI 同传，499 元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">音频/AI/NPU/SoC/芯片/无线通信</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 1 日报道，参数表完整；京东已开启预约。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">恒玄旗舰芯片；12mm 双磁钛动圈；双麦 + VPU 骨传导拾音降噪；0.5mm 钛丝 C 桥，单耳 5.5g；亚秒级 AI 同声传译，100+ 语言边说边译；蓝牙 6.0；45 小时续航；499 元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">恒玄旗舰芯片 + VPU 骨传导拾音，强化耳夹式 AI 耳机的拾音与降噪。</li><li data-num="②">亚秒级 AI 同传覆盖 100+ 语言，端侧/云端翻译能力下探 499 元档。</li><li data-num="③">0.5mm 钛丝 C 桥将单耳压至 5.5g，佩戴轻量化。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">AI 同传耳机下探 500 元以内，反映端侧音频 AI 与翻译能力的大众化。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">AI 耳机的主控芯片、拾音阵列与翻译时延是声学+大模型落地的核心指标。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">联想来酷 / FlowClip 耳夹式蓝牙耳机</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-01</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/330.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">联想来酷推出 FlowClip 耳夹式蓝牙耳机，499 元（2026-12-01）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">新品发布稿，B 级 3 星。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 6: iQOO 新机跑分曝光：骁龙 8 Gen5 + 单核 2316/多核 8637，疑似 iQOO 16R -->
+      <div class="intel-card cn" id="card-6">
+        <div class="card-header" onclick="toggleCard('card-6')">
+          <div class="card-num">6</div>
+          <div class="card-title-area">
+            <div class="card-title">iQOO 新机跑分曝光：骁龙 8 Gen5 + 单核 2316/多核 8637，疑似 iQOO 16R</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">SoC/芯片/AI/NPU</span>
+              <span class="stars">★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">跑分曝光</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11 月 29 日援引 Geekbench 跑分库，型号 V2642A，与数码闲聊站春节前新机爆料呼应。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">型号 V2642A；SM8845（骁龙 8 Gen5）；2×3.80GHz + 6×3.32GHz；Geekbench 7 单核 2316、多核 8637；预计 iQOO 16R，春节前登场</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">骁龙 8 Gen5 下探 iQOO R 系列中端机型，旗舰平台加速普及。</li><li data-num="②">单核 2316/多核 8637 反映 2+6 核心架构的能效取向。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">次旗舰平台下放节奏影响中端机性能格局与 SoC 选型。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">SoC 平台迭代与定位下探是手机产品规划的基础信号。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">vivo / iQOO 新机（V2642A，疑似 iQOO 16R）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-29</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/034/229.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">iQOO 新机跑分曝光，搭载骁龙 8 Gen5 处理器（2026-11-29）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">跑分库曝光，C 级 2 星；手机配额补位。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 7: 小米 REDMI Turbo 6 系列通过 3C 认证：MDY-18-EW 适配器支持 100W 有线快充 -->
+      <div class="intel-card cn" id="card-7">
+        <div class="card-header" onclick="toggleCard('card-7')">
+          <div class="card-num">7</div>
+          <div class="card-title-area">
+            <div class="card-title">小米 REDMI Turbo 6 系列通过 3C 认证：MDY-18-EW 适配器支持 100W 有线快充</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">电池/快充/认证/合规</span>
+              <span class="stars">★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">认证曝光</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11 月 28 日援引国家 3C 认证与数码闲聊站，型号 M407CF 归属 REDMI Turbo 6 系列。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">型号 M407CF；MDY-18-EW 适配器 20V/5A 即 100W；上代 Turbo 5 为 7560mAh + 100W（2026-01-29 发布）</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">100W 有线快充延续 Turbo 系列配置，认证先行预示发布临近。</li><li data-num="②">参考上代 7560mAh 大电池，新一代续航与快充组合值得关注。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">3C 认证是新品发布前的关键合规节点，100W 快充下探走量机型。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">快充功率与认证节奏是手机上市准备度的重要观察点。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">小米 / REDMI Turbo 6 系列</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-28</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/033/799.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">小米 REDMI Turbo 6 系列新机通过 3C 认证，支持 100W 有线快充（2026-11-28）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">认证曝光稿，B 级 2 星；参数有限。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 8: 华为 MatePad 系列推送 HarmonyOS 7.0.0.130：实装 AI 快捷栏与多屏协同解锁 -->
+      <div class="intel-card cn" id="card-8">
+        <div class="card-header" onclick="toggleCard('card-8')">
+          <div class="card-num">8</div>
+          <div class="card-title-area">
+            <div class="card-title">华为 MatePad 系列推送 HarmonyOS 7.0.0.130：实装 AI 快捷栏与多屏协同解锁</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">AI/NPU/手写笔/触控/无线通信</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">系统 OTA</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日援引用户反馈，华为 MatePad Edge/Mini/Pro Max 率先收到 7.0.0.130 推送。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">桌面新增 AI 快捷栏（按住 AI 圆环直接语音、点击探索更多 AI 服务）；区域下滑快速开通知/控制/小艺搜索；新增多屏协同解锁；艺术粒子待机屏保与光韵天成主题；HEIF 批量转 JPG</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">AI 快捷栏将端侧语音入口固化到系统桌面层，弱化为 App 级调用。</li><li data-num="②">新增多屏协同解锁，强化平板与手机/PC 的跨设备协同链路。</li><li data-num="③">桌面级交互重构（分区下滑）降低 AI 服务触达门槛。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">AI 能力从应用层下沉到桌面系统层，是平板差异化从硬件参数转向 AI 交互范式的信号。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">AI 快捷栏与多屏协同是平板生产力体验与生态壁垒的核心，对竞品系统对标有参考价值。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">华为 / MatePad Edge、Mini、Pro Max（HarmonyOS 7.0.0.130）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/450.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">华为 MatePad Mini / Pro Max 等平板率先推送 HarmonyOS 7.0.0.130（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">OTA 进展类条目，B 级 3 星；产品本体既往已覆盖，本期取 AI 快捷栏增量节点。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 9: 酷态科 10 Ultra 充电器确认低压设备损坏隐患：OTA 修复固件推送 + 退货退款补偿方案 -->
+      <div class="intel-card cn" id="card-9">
+        <div class="card-header" onclick="toggleCard('card-9')">
+          <div class="card-num">9</div>
+          <div class="card-title-area">
+            <div class="card-title">酷态科 10 Ultra 充电器确认低压设备损坏隐患：OTA 修复固件推送 + 退货退款补偿方案</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">BMS/电源/认证/合规/散热</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">安全问题/固件修复</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11 月 29 日报道，官方本月早些时候已确认协议芯片不响应问题；小红书、NGA 等多平台用户反馈交叉印证。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">型号 AD1204U；极低概率协议芯片不响应，为耳机/键盘/鼠标等低压设备充电时可能输出异常电压损坏设备；修复固件已 OTA 推送；18 个月内退货退款 + 固件升级后可申请补偿</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">协议芯片不响应导致异常电压输出，暴露快充握手与低压设备兼容的安全风险。</li><li data-num="②">通过 OTA 推送修复固件，体现充电器固件化与可升级能力。</li><li data-num="③">补偿方案含退货退款与配件三选一，反映厂商售后处置路径。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">充电器协议栈安全与低压设备保护是新国标与认证合规的重点，对电源设计可靠性有警示价值。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">BMS/电源安全、协议兼容与 OTA 修复机制是充电器与终端电源设计的直接参考。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">酷态科 Cuktech / 10 Ultra 充电器（AD1204U）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-29</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/034/044.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">酷态科 10 Ultra 充电器存在低压设备损坏隐患，官方补偿方案公布（2026-11-29）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方回应 + 多平台反馈，B 级 3 星；归类无线充/电源品类，进行中（固件修复阶段）。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 10: CounterPoint：京东方若合并维信诺，AMOLED 面板份额将达约 32% 跃居全球第二 -->
+      <div class="intel-card cn" id="card-10">
+        <div class="card-header" onclick="toggleCard('card-10')">
+          <div class="card-num">10</div>
+          <div class="card-title-area">
+            <div class="card-title">CounterPoint：京东方若合并维信诺，AMOLED 面板份额将达约 32% 跃居全球第二</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">显示/OLED/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">供应链信号</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11 月 28 日援引 CounterPoint 分析；韩媒此前报道京东方高层与合肥市政府就整体收购展开会谈，维信诺 11-25 回应尚未签署约束性协议。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">合计 AMOLED 出货份额约 32%，超越现有第二名、仅次于三星显示；谈判范围从单条 OLED 产线扩大至整体收购，交易规模预计年内敲定</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">国内两大 AMOLED 厂若合并集中度大幅提升，与三星显示份额差距缩小。</li><li data-num="②">收购谈判从单产线扩至整体，反映中大尺寸 OLED 供给格局重构预期。</li><li data-num="③">维信诺官方尚未签约，交易仍存不确定性。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">面板 supply-side 集中化直接影响平板/手机 OLED 的议价能力与供给稳定性。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">AMOLED 供应格局与自有面板资源商业化判断高度相关，是垂直整合研究的关键外部信号。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">京东方 BOE / 维信诺 Visionox</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-28</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/033/811.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">CounterPoint：京东方若合并维信诺，AMOLED 面板份额将位列第二（2026-11-28）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">第三方机构分析 + 传闻，维信诺已澄清未签约，C 级 3 星；归类平板/显示供应链信号。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 11: 机械革命无界 16 SE 至尊版上架：酷睿 i5-13420H + 16 英寸 100% sRGB + 1.6kg，4499 元 -->
+      <div class="intel-card cn" id="card-11">
+        <div class="card-header" onclick="toggleCard('card-11')">
+          <div class="card-num">11</div>
+          <div class="card-title-area">
+            <div class="card-title">机械革命无界 16 SE 至尊版上架：酷睿 i5-13420H + 16 英寸 100% sRGB + 1.6kg，4499 元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/显示/OLED/散热</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品上架</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日援引京东商品页，参数与上代机型对比清晰。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">酷睿 i5-13420H（Raptor Lake 8 核 12 线程，睿频 4.6GHz，多核较酷睿 5 315 提升 60%）；16 英寸 100% sRGB 全段 DC 调光雾面屏；16GB LPDDR5 + 512GB SSD + 额外 M.2 位；约 1.6kg，A 面金属 + C/D 面约 20% 碳纤维；65W PD；4499 元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">16 英寸大屏轻薄本下探 4499 元档，碳纤维复合材质减重至 1.6kg。</li><li data-num="②">酷睿 i5-13420H 多核较新一代酷睿 5 315 提升 60%，性价比取向。</li><li data-num="③">星界智联 APP 支持电脑/手机/平板跨端无感互联。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">大屏轻薄本价格下探与跨端互联下放，反映入门笔电市场配置竞赛加剧。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">屏幕、轻量化材料与跨端生态是笔记本竞品选型的关键维度。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">机械革命 / 无界 16 SE 至尊版</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/986.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">机械革命推出无界 16 SE 至尊版：酷睿 i5-13420H、16+512GB 售 4499 元（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">电商上架稿，B 级 3 星。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 12: 联想昭阳 K11/K12 商用平板中国市场发布：K12 12.7 英寸 2.9K 144Hz + 天玑 8300 + 10200mAh -->
+      <div class="intel-card cn" id="card-12">
+        <div class="card-header" onclick="toggleCard('card-12')">
+          <div class="card-num">12</div>
+          <div class="card-title-area">
+            <div class="card-title">联想昭阳 K11/K12 商用平板中国市场发布：K12 12.7 英寸 2.9K 144Hz + 天玑 8300 + 10200mAh</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/SoC/芯片/电池/快充/手写笔/触控</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">太平洋科技 12 月 1 日商用平板选型稿明确载明昭阳 K11/K12/K13 于当日中国市场发布，与中关村在线同题稿参数一致。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">昭阳 K12：12.7 英寸 2.9K 144Hz、DCI-P3、硬件低蓝光、天玑 8300、最高 12GB+256GB、10200mAh/45W、IP52、标配磁吸键盘与 4096 级触控笔 Pro；K11：11 英寸 2.5K 90Hz、天玑 6300、7040mAh、485g</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">12.7 英寸 2.9K 144Hz 高刷屏下放商用平板，配 4096 级压感 Pro 笔强化手写办公。</li><li data-num="②">天玑 8300 + 10200mAh/45W 兼顾性能与全天续航。</li><li data-num="③">IP52 防护 + 键盘扩展，面向差旅与 K12 教育等 B 端场景。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">商用平板市场出现 144Hz 高刷 + 大电池 + 全套配件的均衡配置，反映 B 端采购对生产力属性的要求提升。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">商用平板的屏幕、续航与手写配件组合是企业终端选型与垂直整合的重要参考。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">联想 / 昭阳 K11、K12（商用平板）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-01</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://pad.pconline.com.cn/2186/21866400.html" target="_blank">太平洋科技</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">2026 商用平板推荐：从轻薄办公到一线作业的选型指南（2026-12-01）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">来源为商用平板选型稿而非独立发布稿，参数经两站交叉印证；K13 已于既往期覆盖，本期取未覆盖的 K12/K11，B 级 3 星。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 13: 七彩虹 S103 灵印 100W 三口充电器上市：支持苹果 AVS 快充 + 秒识 iPhone 机型 -->
+      <div class="intel-card cn" id="card-13">
+        <div class="card-header" onclick="toggleCard('card-13')">
+          <div class="card-num">13</div>
+          <div class="card-title-area">
+            <div class="card-title">七彩虹 S103 灵印 100W 三口充电器上市：支持苹果 AVS 快充 + 秒识 iPhone 机型</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">电池/快充/认证/合规/无线通信</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品上市</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 1 日商品促销稿，参数与兼容协议明确。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">2C+1A 三口；C1/C2 单口均可达 100W；兼容 PD3.2/PPS/SCP/FCP/QC；支持 iPhone 18 系列 AVS 自适应快充（约 15 分钟充至 50%）；南芯半导体氮化镓合封芯片；一体灌封无空腔；官方定价 129 元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">支持苹果 AVS 自适应快充协议并秒识 iPhone 机型，第三方充电器跟进新协议。</li><li data-num="②">南芯氮化镓合封芯片 + 一体灌封，兼顾效率与散热绝缘。</li><li data-num="③">2C+1A 单口均 100W，多设备同充能力增强。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">AVS 快充协议在第三方充电器落地，反映 iPhone 快充生态开放与氮化镓方案下探。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">快充协议兼容与 GaN 方案是充电器 BOM 与认证合规的重要维度。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">七彩虹 / S103 灵印三口充电器</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-01</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/174.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">支持 AVS 快充协议 + 秒识 iPhone 机型：七彩虹 100W 充电套装上市（2026-12-01）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">促销稿，C 级 3 星；归类无线充/电源品类。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 14: 安克 160W 六合一胶囊桌面充电站上架：4C+2A + 2 英寸彩屏 + 昼夜护机时段 -->
+      <div class="intel-card cn" id="card-14">
+        <div class="card-header" onclick="toggleCard('card-14')">
+          <div class="card-num">14</div>
+          <div class="card-title-area">
+            <div class="card-title">安克 160W 六合一胶囊桌面充电站上架：4C+2A + 2 英寸彩屏 + 昼夜护机时段</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">电池/快充/AI/NPU/传感器</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品上架</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 1 日援引京东商品页，接口配置与功能明确。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">总输出 160W 六合一（4C+2A）；0.7m + 1m 两根 100W USB-C 线；背面 1×USB-C 100W、1×USB-C 15W、2×USB-A 12W；2 英寸仰角彩屏显示各口功率 + 时钟/屏保/日程；昼夜自适应护机低功率模式，联动 iPhone 灵动岛双端查看；559 元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">160W 六合一桌面供电 + 彩屏功率可视化，集成时钟与日程提醒。</li><li data-num="②">昼夜自适应护机时段以低功率延缓电池衰减，是充电侧的电池健康 AI 思路。</li><li data-num="③">联动 iPhone 灵动岛双端查看充电状态。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">桌面充电站从单纯功率竞争转向电池健康管理与跨端状态联动，体现充电场景的智能化。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">电池健康 AI 与多口功率分配是电源管理与终端协同的研究方向。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">安克 Anker / 胶囊桌面充电站</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-01</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/347.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">安克推出 160W 六合一胶囊桌面充电站：4C + 2A、屏幕提供时钟功能（2026-12-01）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">电商上架稿，B 级 3 星。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 15: 联想 ThinkBook 14/16 G10 IWC 商用本发布：第 3 代酷睿 Wildcat Lake，1.39kg 起 -->
+      <div class="intel-card cn" id="card-15">
+        <div class="card-header" onclick="toggleCard('card-15')">
+          <div class="card-num">15</div>
+          <div class="card-title-area">
+            <div class="card-title">联想 ThinkBook 14/16 G10 IWC 商用本发布：第 3 代酷睿 Wildcat Lake，1.39kg 起</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/生物识别/无线通信</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 11 月 29 日援联想官方 PSREF 规格库更新。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">第 3 代英特尔酷睿 Wildcat Lake；DDR5-5600 SO-DIMM + PCIe Gen4 M.2 2280；2×USB-C 20Gbps、HDMI 2.1、SD 读卡器；2×2W 扬声器 + Dolby Audio、5MP 摄像头；可选指纹/面部识别；14 寸 1.39kg 起（50/64Whr）、16 寸 1.75kg 起（50/84Whr）</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">Wildcat Lake 平台首次进入 ThinkBook 主流商用本，主打 18A 制程与能效。</li><li data-num="②">可选指纹/面部双生物识别 + 5MP 摄像头，强化企业安全。</li><li data-num="③">双 USB-C 20Gbps + HDMI 2.1 接口配置齐全。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">新一代 Intel 平台商用本铺开，反映 18A 制程在入门商务市场的落地节奏。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">商用笔电平台迭代与生物识别配置是企业终端选型与技术预研的参考。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">联想 / ThinkBook 14、16 G10 IWC</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-29</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/034/057.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">联想带来 ThinkBook 14 / 16 G10 IWC 笔电，采用第 3 代英特尔酷睿（2026-11-29）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方规格库更新稿，B 级 3 星。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+  </div>
+
+  <!-- International Intelligence -->
+  <div class="intel-section">
+    <div class="section-title">二、国际情报（15条）</div>
+      <div class="intel-cards">
+<!-- Card 16: 一加 Pad Go 2r 跑分曝光：Helio G99 + 6GB + 安卓 17，1600×2400 屏，12 月 9 日印度发布 -->
+      <div class="intel-card intl" id="card-16">
+        <div class="card-header" onclick="toggleCard('card-16')">
+          <div class="card-num">16</div>
+          <div class="card-title-area">
+            <div class="card-title">一加 Pad Go 2r 跑分曝光：Helio G99 + 6GB + 安卓 17，1600×2400 屏，12 月 9 日印度发布</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">SoC/芯片/显示/OLED/认证/合规</span>
+              <span class="stars">★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">跑分/认证曝光</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 3 日援引 Notebookcheck 跑分库，与此前 Google Play 控制台、印度 BIS 认证信息串成连续信号。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">型号 OPD2608；Helio G99（2×2.2GHz A76 + 6×2.0GHz A55）；6GB（或有 8GB）；Mali-G57；1600×2400、3:2；GeekBench 单核 661/多核 2030；安卓 17；传 12 月 9 日印度发布</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">沿用初代 Pad Go 的 Helio G99，入门平板平台迭代保守。</li><li data-num="②">3:2 比例 1600×2400 屏面向阅读与轻办公。</li><li data-num="③">BIS 认证显示还有 OPD2607/OPD2621（Lite）多型号。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">新兴市场入门平板持续铺货，反映低端 Pad 市场对成熟平台的依赖。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">入门平板平台与屏幕规格是成本敏感市场产品定义的参考。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">一加 OnePlus / Pad Go 2r（OPD2608）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-03</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/036/078.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">一加 Pad Go 2r 平板曝光：联发科 Helio G99 芯片、6GB 内存（2026-12-03）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">既往期已覆盖 Google Play/BIS 认证节点，本期为 GeekBench 跑分新增进展，C 级 2 星；注记避免视为全新产品。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 17: 索尼发布 UAB-C200 紧凑型解码器：PCM 384kHz/32bit + Walkman 音频技术下放手机/平板/PC，34.99 欧元 -->
+      <div class="intel-card intl" id="card-17">
+        <div class="card-header" onclick="toggleCard('card-17')">
+          <div class="card-num">17</div>
+          <div class="card-title-area">
+            <div class="card-title">索尼发布 UAB-C200 紧凑型解码器：PCM 384kHz/32bit + Walkman 音频技术下放手机/平板/PC，34.99 欧元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">音频/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 3 日援引索尼官方公告，定价与上市时间明确。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">USB-C 接口 + 3.5mm 耳机孔；PCM 384kHz/32bit 高解析；信号线与电源地线分离、USB 插头镀金；Wi-Fi 流媒体升频与预测式数字放大（部分移植）；欧洲 34.99 欧元、美国 45 美元；2026 年 12 月欧洲上市、2027 年 1 月发货</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">将 Walkman 音频技术（升频、预测式数字放大）下放至入门 USB 解码器。</li><li data-num="②">信号/电源地线分离 + 镀金插头降低干扰与接触电阻。</li><li data-num="③">在手机取消耳机孔背景下提供有线音频升级方案。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">便携 Hi-Res 音频方案下探，反映有线音频在移动端回潮与声学器件的小型化。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">DAC/音频前端与声学链路是音频硬件对标与高解析音频落地的基础。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">索尼 Sony / UAB-C200 USB 解码器</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-03</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/036/068.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">索尼发布 UAB-C200 紧凑型解码器：让手机和电脑也能听出 Walkman 味（2026-12-03）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方公告转述，B 级 3 星；归类 AI耳机·耳穿戴/声学品类。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 18: 消息称苹果新款 13 英寸 iPad Air 的 OLED 屏由三星显示独供，京东方仅争 11 英寸 -->
+      <div class="intel-card intl" id="card-18">
+        <div class="card-header" onclick="toggleCard('card-18')">
+          <div class="card-num">18</div>
+          <div class="card-title-area">
+            <div class="card-title">消息称苹果新款 13 英寸 iPad Air 的 OLED 屏由三星显示独供，京东方仅争 11 英寸</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">供应链爆料</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日援引韩媒 TheElec，与既往京东方争取 iPad Air OLED 报道串成连续信号。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">13 英寸 OLED 由三星显示独供；京东方仅争 11 英寸（10 月起投玻璃基板）；Air/mini 采用成本较低的刚性 OLED；明年 iPad OLED 总出货 1300~1350 万片（Air 750 万、Pro 350~400 万、mini 200 万）</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">Air/mini 首次采用刚性 OLED（成本较低），与 Pro 的柔性 OLED 分层。</li><li data-num="②">三星显示独供 13 英寸，京东方争取 11 英寸，供应链格局分化。</li><li data-num="③">OLED 下放平板中端线，2027 上半年发布预期。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">OLED 从中端平板渗透与面板 supplier 分配，直接影响平板显示 BOM 与供应稳定性。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">刚性 OLED 方案与面板采购策略对自有面板资源商业化判断有参考。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">苹果 Apple / iPad Air（13 英寸 OLED 版）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/673.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">消息称苹果新款 13 英寸 iPad Air 的 OLED 屏幕将由三星显示独供（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">韩媒爆料经 IT之家转述，B 级 3 星；即将上市（明年上半年）。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 19: 三星 Galaxy Fit4 电池认证：额定 230mAh 较 Fit3 提升 15%，蓝牙 5.4 + 心率血氧 -->
+      <div class="intel-card intl" id="card-19">
+        <div class="card-header" onclick="toggleCard('card-19')">
+          <div class="card-num">19</div>
+          <div class="card-title-area">
+            <div class="card-title">三星 Galaxy Fit4 电池认证：额定 230mAh 较 Fit3 提升 15%，蓝牙 5.4 + 心率血氧</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">电池/快充/传感器/认证/合规</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">认证曝光</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日援引 SamMobile 与韩国 SafetyKorea 认证、美国 FCC 文件，多源印证。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">额定 230mAh（典型约 240mAh），较 Fit3 的 200mAh 高 15%；蓝牙 5.4，无 Wi-Fi/LTE；配扬声器与麦克风（或支持 AI 助手）；心率与血氧传感器；睡眠/运动追踪；传闻支持三星钱包非接触支付</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">电池容量提升 15% 指向更长续航，基础手环续航竞赛延续。</li><li data-num="②">新增扬声器与麦克风，或引入 AI 助手语音交互。</li><li data-num="③">认证文件未确认 NFC，支付功能仍待定。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">入门手环在续航与 AI 语音上的小幅升级，反映可穿戴基础款的迭代方向。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">电池容量、传感器与连接配置是入门穿戴 BOM 与产品定义的参考。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">三星 Samsung / Galaxy Fit4 健身手环</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/442.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">容量提升 15%：三星 Galaxy Fit4 健身手环电池额定 230mAh（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">多源认证曝光稿，B 级 3 星；即将上市。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 20: 三星 Exynos 2700 芯片 AI 算力曝光：GeekBench AI 量化 7347 分，较 2600 最多高约 35% -->
+      <div class="intel-card intl" id="card-20">
+        <div class="card-header" onclick="toggleCard('card-20')">
+          <div class="card-num">20</div>
+          <div class="card-title-area">
+            <div class="card-title">三星 Exynos 2700 芯片 AI 算力曝光：GeekBench AI 量化 7347 分，较 2600 最多高约 35%</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">SoC/芯片/AI/NPU</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">跑分曝光</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日援引 sammyguru 基于 GeekBench 跑分库的分析。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">GeekBench AI 单精度 4442、半精度 5023、量化 7347；CPU/GPU 各有 2 条记录；AI 算力较 Exynos 2600 最多高约 35%</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">自研 Exynos 2700 的 NPU AI 算力提升约 35%，聚焦端侧文本/图像/语音处理。</li><li data-num="②">多精度 AI 跑分（单精度/半精度/量化）反映 NPU 能力分层。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">三星自研 SoC 的 AI 算力进展影响其端侧 AI 竞争力与 Galaxy 产品规划。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">自研 SoC 的 NPU 算力是端侧大模型落地与芯片自研决策的关键指标。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">三星 Samsung / Exynos 2700</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/394.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">三星自研 Exynos 2700 芯片 AI 算力曝光：较 Exynos 2600 最多高约 35%（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">跑分库曝光，C 级 3 星；数据为早期样本，参考价值有限。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 21: 三星 Galaxy S27 系列影像规格曝光：Ultra 砍 3x 长焦改横向矩阵，前摄或升至 1600 万 -->
+      <div class="intel-card intl" id="card-21">
+        <div class="card-header" onclick="toggleCard('card-21')">
+          <div class="card-num">21</div>
+          <div class="card-title-area">
+            <div class="card-title">三星 Galaxy S27 系列影像规格曝光：Ultra 砍 3x 长焦改横向矩阵，前摄或升至 1600 万</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">摄像头/AI/NPU/结构/工艺</span>
+              <span class="stars">★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">代码挖掘</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日援引 SamMobile 挖掘 One UI 9.5 代码。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">S27/S27+/S27 Pro/S27 Ultra 四款；S27 Ultra 背面改横向矩阵、砍 3x 长焦与激光对焦；Pro 或沿用 S26 Ultra 保留 3x；前摄或由 1200 万升至 1600 万；Open Gate 一次拍摄多画幅视频录制推广至全系</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">Ultra 取消 3x 长焦与激光对焦，影像方案重新取舍。</li><li data-num="②">Open Gate 多画幅录制覆盖主摄/超广角/长焦/前摄，面向多平台分发。</li><li data-num="③">前摄时隔约 4 年再升级至 1600 万。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">旗舰影像方案的取舍（砍长焦、上多画幅）反映手机影像差异化方向调整。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">摄像头配置与视频功能是旗舰手机竞品对标的核心维度。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">三星 Samsung / Galaxy S27 系列</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/414.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">三星 Galaxy S27 系列手机影像规格曝光：自拍更清晰、录像更专业（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">代码挖掘爆料，C 级 2 星；未经官方确认。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 22: 传高通下代骁龙 X PC 芯片 Kydal 采用台积电 2nm：2027 骁龙峰会发布，现面临散热问题 -->
+      <div class="intel-card intl" id="card-22">
+        <div class="card-header" onclick="toggleCard('card-22')">
+          <div class="card-num">22</div>
+          <div class="card-title-area">
+            <div class="card-title">传高通下代骁龙 X PC 芯片 Kydal 采用台积电 2nm：2027 骁龙峰会发布，现面临散热问题</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">SoC/芯片/散热/AI/NPU</span>
+              <span class="stars">★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">供应链爆料</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日援引 Notebookcheck 援引匿名爆料者，单一信源链。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">代号 Kydal、型号 SC8580；台积电 2nm 家族制程；与骁龙 8 Elite Extreme Gen 7（SM8A75）同在 2027 秋季骁龙峰会发布；当前阶段面临散热问题</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">PC 平台沿用两年一代节奏并升级 2nm 制程。</li><li data-num="②">爆料指当前散热存挑战，留出优化时间。</li><li data-num="③">与旗舰手机平台同期发布，统一骁龙品牌节奏。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">2nm 制程进入 PC 平台与散热挑战，反映 AI PC 芯片的性能功耗博弈。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">先进制程与散热设计是 PC SoC 与整机热设计的核心变量。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">高通 Qualcomm / 下一代骁龙 X PC 芯片（Kydal，SC8580）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/981.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">传高通拟于 2027 年骁龙峰会发布下代骁龙 X PC 处理器，采用台积电 2nm（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">匿名爆料单一信源，C 级 2 星；未经官方确认。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 23: Nothing 详解 Ear (note) 配套 App Essential：5 米超级麦克风 + AI 转录 + MCP 连接器 -->
+      <div class="intel-card intl" id="card-23">
+        <div class="card-header" onclick="toggleCard('card-23')">
+          <div class="card-num">23</div>
+          <div class="card-title-area">
+            <div class="card-title">Nothing 详解 Ear (note) 配套 App Essential：5 米超级麦克风 + AI 转录 + MCP 连接器</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">AI/NPU/音频/无线通信/传感器</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">官方功能预告</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 1 日援引 Nothing 官方 X 平台公布，与此前 Ear (note) 12 月 8 日发布预告串联。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">超级麦克风可录 5 米外清晰音频；自动转录 + 说话人识别区分发言者；会前自动生成简报、同步日历；MCP 连接器可将数据同步至 Claude/ChatGPT，访问待办、日程与笔记；12 月 8 日发布</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">5 米远场拾音 + 说话人识别，将耳机变为会议记录入口。</li><li data-num="②">MCP 连接器打通 Claude/ChatGPT，让 AI 访问个人待办/日程/笔记，体现耳机作为个人 Agent 入口。</li><li data-num="③">会前简报 + 日历同步的主动辅助能力。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">AI 原生耳机通过 MCP 协议接入大模型生态，代表耳穿戴从功能机向个人 AI 终端演进的方向。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">独立算力耳穿戴 + 端侧音频 AI + 大模型协同是 AI 终端范式的重要落地形态。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Nothing / Ear (note) 配套应用 Essential</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-01</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/342.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">Nothing 详解 Ear (note) 耳机配套应用程序 Essential：支持 AI 转录与 MCP 连接器（2026-12-01）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方功能预告经媒体转述，B 级 4 星；12 月 8 日发布，标即将上市。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 24: 华为 WATCH Air 全球发布：6.9mm 钛合金 + 蓝宝石 + 1.92 英寸 3500nit LTPO，12 月 10 日海外发布 -->
+      <div class="intel-card intl" id="card-24">
+        <div class="card-header" onclick="toggleCard('card-24')">
+          <div class="card-num">24</div>
+          <div class="card-title-area">
+            <div class="card-title">华为 WATCH Air 全球发布：6.9mm 钛合金 + 蓝宝石 + 1.92 英寸 3500nit LTPO，12 月 10 日海外发布</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">结构/工艺/显示/OLED/生物识别/传感器</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">全球发布预告</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">The Gadgeteer 12 月 1 日英文报道、腾讯新闻 12 月 1 日、MobileMagazineHK 12 月 6 日三源印证，参数一致。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">43.1×39.2×6.9mm、约 27g（不含表带）；钛合金 unibody + 蓝宝石表镜；1.92 英寸 LTPO 2.0 AMOLED 480×408、328ppi、3500nit、1.4mm 边框、86% 屏占比；5 天典型续航 + 无线超级快充；5ATM/IP6X；双频 GPS + 蓝牙 6.0 + NFC + 星闪；国内 2499 元起，12-10 全球发布（Widen the View）</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">6.9mm 钛合金机身 + 折叠主板立体收纳，兼顾超薄与硬度（较铝合金 +100%）。</li><li data-num="②">1.92 英寸 LTPO 2.0 + 3500nit + 蓝宝石，小机身实现 86% 屏占比。</li><li data-num="③">星闪车钥匙/查找与双频定位，强化穿戴生态联动。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">超薄钛合金智能手表出海，反映穿戴结构工艺与高端材质下探 global 市场。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">超薄结构、LTPO 屏与蓝宝石材质是智能手表硬件架构与竞品对标的关键维度。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">华为 HUAWEI / WATCH Air（全球版）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-01</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://the-gadgeteer.com/2026/12/01/huawei-watch-air-global-launch-thinnest-titanium-smartwatch/" target="_blank">The Gadgeteer</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">Huawei Watch Air goes global as the thinnest titanium smartwatch at 6.9 mm（2026-12-01）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">海外英文媒体实测稿 + 多源印证，B 级 4 星；国内发布既往期已覆盖，本期取全球发布增量。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 25: 苹果 iPhone 18e 机模首曝：有望首次配备灵动岛，终结刘海屏历史 -->
+      <div class="intel-card intl" id="card-25">
+        <div class="card-header" onclick="toggleCard('card-25')">
+          <div class="card-num">25</div>
+          <div class="card-title-area">
+            <div class="card-title">苹果 iPhone 18e 机模首曝：有望首次配备灵动岛，终结刘海屏历史</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">显示/OLED/生物识别/结构/工艺</span>
+              <span class="stars">★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">机模曝光</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 1 日援引 @SonnyDickson 机模照片，与 CNET 此前近方形凸起模组爆料存在出入。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">沿用 iPhone 17e 整体设计；屏幕顶部有望首次配灵动岛取代刘海；爆料间对后置模组描述存在分歧（近方形凸起 vs 沿用）</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">入门机型首次引入灵动岛，交互设计下放。</li><li data-num="②">机模显示整体设计保守，与旗舰拉开区隔。</li><li data-num="③">爆料矛盾提示信息可信度有限。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">灵动岛下放入门机型，反映苹果交互设计的全线统一节奏。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">屏幕形态与生物识别交互是手机产品定义的基础维度。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">苹果 Apple / iPhone 18e</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-01</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/044.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">苹果 iPhone 18e 机模首曝：有望改用灵动岛，终结刘海屏历史（2026-12-01）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">机模爆料且信源间有分歧，C 级 2 星；未经官方确认。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 26: OPPO 海外推出 Pad 6 F 平板：12.6 英寸 90Hz LCD + Helio G200-Ultra + 11000mAh/45W + 4G -->
+      <div class="intel-card intl" id="card-26">
+        <div class="card-header" onclick="toggleCard('card-26')">
+          <div class="card-num">26</div>
+          <div class="card-title-area">
+            <div class="card-title">OPPO 海外推出 Pad 6 F 平板：12.6 英寸 90Hz LCD + Helio G200-Ultra + 11000mAh/45W + 4G</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/SoC/芯片/电池/快充/无线通信</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日报道，网易科技同题转述，参数一致。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">12.6 英寸 LCD，2400×1600，90Hz，720nits 峰值；联发科 Helio G200-Ultra；6GB LPDDR4X + 256GB UFS 2.2；前置 500 万/后置 800 万像素；11000mAh + 45W；IP42；支持 4G；ColorOS 17；618g/6.52mm</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">12.6 英寸 90Hz LCD + 11000mAh 大电池面向海外入门长续航市场。</li><li data-num="②">Helio G200-Ultra + 4G 保留蜂窝连接，区别于纯 Wi-Fi 竞品。</li><li data-num="③">IP42 防护与 ColorOS 17 海外铺货。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">国产厂商以大电池 + 4G + 低价策略拓展海外平板市场，反映新兴市场竞争重心。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">海外入门平板的屏幕、续航与蜂窝配置是产品定位与成本取舍的参考。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">OPPO / Pad 6 F（海外版）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/998.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">OPPO 海外推出 Pad 6 F 平板：12.6 英寸 90Hz LCD 屏幕，支持 4G（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">海外新品发布稿，B 级 3 星。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 27: 华为 MatePad Pro 2026 海外发布：4.7mm 机身 + 12 英寸 144Hz OLED + 麒麟 T93 + 10400mAh -->
+      <div class="intel-card intl" id="card-27">
+        <div class="card-header" onclick="toggleCard('card-27')">
+          <div class="card-num">27</div>
+          <div class="card-title-area">
+            <div class="card-title">华为 MatePad Pro 2026 海外发布：4.7mm 机身 + 12 英寸 144Hz OLED + 麒麟 T93 + 10400mAh</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">结构/工艺/显示/OLED/SoC/芯片/电池/快充</span>
+              <span class="stars">★★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">乌克兰科技媒体 Gadgik 12 月 2 日报道华为在中国发布 MatePad Pro 2026，参数与既往欧洲上市报道一致。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">4.7mm 金属 unibody、约 439g；12 英寸柔性 OLED，3036×1952、3:2、144Hz、1600nit；麒麟 T93；12GB + 最高 512GB；10400mAh + 66W + 40W 反向有线；HarmonyOS 6.1 桌面级界面；5999 元起</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">12 英寸大屏塞进 4.7mm 超薄 unibody 并保留 10400mAh，结构堆叠与散热挑战高。</li><li data-num="②">3:2 比例 144Hz OLED 面向文档与创作场景。</li><li data-num="③">HarmonyOS 6.1 提供类桌面界面，强化平板生产力。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">超薄大屏与超大电池兼得，反映旗舰平板在结构工艺与电池能量密度上的突破。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">超薄结构、电池堆叠与 OLED 规格是高端平板硬件架构的关键对标维度。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">华为 HUAWEI / MatePad Pro 2026（海外发布）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://gadgik.net/uk/novosti/huawei-matepad-pro-2026-predstavlen-korpus-47-mm-oled-144-gc-i-akkumulyator-10-400-ma%C2%B7ch" target="_blank">Gadgik</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">HUAWEI MatePad Pro 2026 发布：4.7mm 机身、144Hz OLED、10400mAh（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">海外科技媒体转述国内发布，B 级 4 星；正文为乌克兰语，参数经 WebFetch 逐项核对。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 28: PICO Space Pro 头显正式发布：264g + 双眼 8K 级 Micro-OLED + 105° FOV + 骁龙至尊空间计算，15999 元 -->
+      <div class="intel-card intl" id="card-28">
+        <div class="card-header" onclick="toggleCard('card-28')">
+          <div class="card-num">28</div>
+          <div class="card-title-area">
+            <div class="card-title">PICO Space Pro 头显正式发布：264g + 双眼 8K 级 Micro-OLED + 105° FOV + 骁龙至尊空间计算，15999 元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/SoC/芯片/传感器/散热</span>
+              <span class="stars">★★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品发布</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日现场报道，参数与此前规格曝光（既往期）一致并补齐价格与正式发售。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">头戴 264g（较 PICO 4 Ultra 减重一半）；镁铝合金中框 + 碳纤维前盖 + 凯夫拉；双眼 8K 级 Micro-OLED，单眼 3840×3552、PPI 3875、95% P3、90Hz、9000nit；105° FOV、眼动追踪、注视点渲染；13 颗摄像头；骁龙至尊空间计算平台 + PICO Luna，VST 延时 <10ms；16GB+256GB 15999 元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">双眼 8K 级 Micro-OLED + 9000nit 峰值亮度，叠加 1ms 单次对焦与注视点渲染。</li><li data-num="②">13 摄像头覆盖头部/手部/手柄/体感/眼动全追踪，VST 端到端 <10ms。</li><li data-num="③">264g 轻量化借助镁铝合金 + 碳纤维 + 凯夫拉复合结构。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">国产 MR 头显在显示规格、轻量化与空间计算平台上对标国际旗舰，是 AR-VR 硬件架构的重要参考。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">Micro-OLED、眼动追踪与空间计算 SoC 是 XR 终端的核心技术维度。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">字节跳动 PICO / Space Pro 头显</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/779.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">15999 元：PICO Space Pro 头显发布，头戴仅重 264g、双眼 8K 级 Micro-OLED（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">正式发布含价格，为此前规格曝光的新增进展节点，B 级 4 星；注记避免重复视作同一事件。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 29: Anthropic 发布 Apple Watch 版 Claude：默认语音模式 + 表盘快捷启动 + 上下文续聊 -->
+      <div class="intel-card intl" id="card-29">
+        <div class="card-header" onclick="toggleCard('card-29')">
+          <div class="card-num">29</div>
+          <div class="card-title-area">
+            <div class="card-title">Anthropic 发布 Apple Watch 版 Claude：默认语音模式 + 表盘快捷启动 + 上下文续聊</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">AI/NPU/音频/无线通信</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">应用上架</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日援引 9To5Mac 报道。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">watchOS 版 Claude 支持语音模式，打开即进入语音待命；可切换模型、更改语言与语速；显示历史聊天记录并保留上下文续聊；可添加表盘至主页快速启动</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">大模型应用原生适配 watchOS 并以语音为默认交互，绕过小屏输入限制。</li><li data-num="②">表盘快捷启动与上下文续聊，强化腕上 AI 入口属性。</li><li data-num="③">可切换模型与语速，端云协同的轻量化交互。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">主流大模型应用登陆腕上设备，验证智能手表作为个人 AI 交互入口的可行性。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">腕上 AI 语音交互与端云协同是智能手表应用生态演进的重要方向。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Anthropic / Apple Watch 版 Claude 应用</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/655.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">Anthropic 发布 Apple Watch 版 Claude 应用，支持语音交互（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">媒体报道稿，B 级 3 星；归类智能手表/AI 应用。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 30: 英伟达 RTX Spark 笔记本支持安装 Linux：首批适配 Ubuntu 与 Omarchy（AI 原生发行版） -->
+      <div class="intel-card intl" id="card-30">
+        <div class="card-header" onclick="toggleCard('card-30')">
+          <div class="card-num">30</div>
+          <div class="card-title-area">
+            <div class="card-title">英伟达 RTX Spark 笔记本支持安装 Linux：首批适配 Ubuntu 与 Omarchy（AI 原生发行版）</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/AI/NPU/认证/合规</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">官方支持</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">IT之家 12 月 2 日援引英伟达 12 月 1 日官方博客，与 Canonical 安装指南呼应。</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">RTX Spark 笔记本实验性支持 Ubuntu 与 Omarchy（AI 原生 Linux 发行版）；Omarchy 与华硕、戴尔合作；需先在 Windows 更新固件（华硕经 MyASUS）；U 盘启动安装</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">AI PC 平台首次官方支持 AI 原生 Linux 发行版，拓展开发者生态。</li><li data-num="②">需先在 Windows 侧完成固件更新，反映新平台的固件成熟度路径。</li><li data-num="③">华硕/戴尔率先适配 Omarchy。</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">AI PC 平台对 Linux 与 AI 原生 OS 的支持，影响开发者工具链与生态构建。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">AI PC 的 NPU 软件栈与操作系统适配是端侧 AI 落地的关键环节。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">英伟达 NVIDIA / RTX Spark 笔记本</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-02</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/035/469.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">英伟达宣布 RTX Spark 笔记本已支持安装 Linux 系统，首批适配 Ubuntu 和 Omarchy（2026-12-02）</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方博客转述，B 级 3 星。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+  </div>
+
+</div>
+<script>
+function toggleCard(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains('expanded')) { el.classList.remove('expanded'); }
+  else { el.classList.add('expanded'); }
+}
+</script>
+</body>
+</html>
