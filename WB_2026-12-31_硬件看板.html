@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能终端硬件情报日报 · 2026-12-31</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --card-bg: #fff; --border: #e4e7ed;
+    --text: #303133; --text-secondary: #606266; --text-tertiary: #909399;
+    --primary: #409eff; --success: #67c23a; --warning: #e6a23c; --danger: #f56c6c; --info: #909399;
+    --tag-a: #67c23a; --tag-b: #409eff; --tag-c: #e6a23c; --tag-d: #f56c6c; --tag-e: #aa55ff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06); --shadow-hover: 0 4px 20px rgba(0,0,0,0.1); --radius: 10px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:20px; }
+  .container { max-width:1200px; margin:0 auto; }
+  .header { background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); color:#fff; border-radius:var(--radius); padding:28px 32px; margin-bottom:20px; box-shadow:var(--shadow); }
+  .header h1 { font-size:24px; margin-bottom:8px; }
+  .header .subtitle { font-size:14px; opacity:0.9; }
+  .header .meta { display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  .meta-badge { background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.3); border-radius:20px; padding:4px 14px; font-size:13px; }
+  .stats-bar { display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+  .stat-item { background:var(--card-bg); border-radius:var(--radius); padding:14px 20px; box-shadow:var(--shadow); flex:1; min-width:140px; text-align:center; }
+  .stat-num { font-size:22px; font-weight:700; color:var(--primary); }
+  .stat-label { font-size:12px; color:var(--text-tertiary); margin-top:4px; }
+  .dim-panel { background:var(--card-bg); border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; box-shadow:var(--shadow); }
+  .dim-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .dim-title { font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .dim-title::before { content:''; width:4px; height:18px; background:var(--success); border-radius:2px; }
+  .dim-counter { font-size:14px; color:var(--text-secondary); }
+  .dim-counter .dim-num { font-size:18px; font-weight:600; color:var(--success); }
+  .dim-counter .dim-total { color:var(--text-tertiary); }
+  .dim-bar { width:100%; height:8px; background:#f0f2f5; border-radius:4px; margin-bottom:16px; overflow:hidden; }
+  .dim-bar-fill { height:100%; background:linear-gradient(90deg,#67c23a,#95d475); border-radius:4px; transition:width 0.5s; }
+  .dim-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .dim-chip { padding:8px 12px; border-radius:8px; font-size:13px; font-weight:500; display:flex; justify-content:space-between; align-items:center; }
+  .dim-chip.on { background:#f0f9eb; border:1px solid #c2e7b0; color:#67c23a; }
+  .dim-chip.off { background:#f5f7fa; border:1px solid #e4e7ed; color:#c0c4cc; }
+  .dim-chip .dim-count { font-size:11px; opacity:0.7; font-weight:400; }
+  .summary-section { background:var(--card-bg); border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; box-shadow:var(--shadow); }
+  .section-title { font-size:16px; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .section-title::before { content:''; width:4px; height:18px; background:var(--primary); border-radius:2px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead th { background:#f0f2f5; padding:10px 12px; text-align:left; font-weight:600; color:var(--text-secondary); border-bottom:2px solid var(--border); white-space:nowrap; }
+  tbody td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tbody tr:hover { background:#f5f7fa; }
+  tbody tr:last-child td { border-bottom:none; }
+  .td-title { font-weight:600; color:var(--text); }
+  .td-region { font-size:12px; font-weight:600; padding:2px 8px; border-radius:4px; white-space:nowrap; }
+  .region-cn { background:#ecf5ff; color:#409eff; }
+  .region-intl { background:#fdf6ec; color:#e6a23c; }
+  .source-tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:12px; white-space:nowrap; }
+  .source-a { background:#f0f9eb; color:var(--tag-a); border:1px solid #c2e7b0; }
+  .source-b { background:#ecf5ff; color:var(--tag-b); border:1px solid #b3d8ff; }
+  .source-c { background:#fdf6ec; color:var(--tag-c); border:1px solid #f5dab1; }
+  .source-d { background:#fef0f0; color:var(--tag-d); border:1px solid #fbc4c4; }
+  .source-e { background:#f3f0ff; color:var(--tag-e); border:1px solid #d3c2ff; }
+  .status-tag { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px; white-space:nowrap; margin-left:8px; }
+  .td-status .status-tag { margin-left:0; font-size:10px; padding:1px 6px; }
+  .status-coming { background:#ecf5ff; color:#409eff; border:1px solid #b3d8ff; }
+  .status-released { background:#f0f9eb; color:#67c23a; border:1px solid #c2e7b0; }
+  .status-progress { background:#ecf5ff; color:#409eff; border:1px solid #b3d8ff; }
+  .intel-section { margin-bottom:24px; }
+  .intel-cards { display:grid; grid-template-columns:1fr; gap:16px; }
+  .intel-card { background:var(--card-bg); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; transition:box-shadow 0.3s; border-left:4px solid var(--primary); }
+  .intel-card.cn { border-left-color:var(--tag-b); }
+  .intel-card.intl { border-left-color:var(--tag-c); }
+  .intel-card:hover { box-shadow:var(--shadow-hover); }
+  .card-header { padding:16px 20px; cursor:pointer; display:flex; align-items:flex-start; gap:12px; user-select:none; }
+  .card-num { flex-shrink:0; width:28px; height:28px; border-radius:50%; background:#f0f2f5; color:var(--text-secondary); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+  .intel-card.cn .card-num { background:#ecf5ff; color:var(--tag-b); }
+  .intel-card.intl .card-num { background:#fdf6ec; color:var(--tag-c); }
+  .card-title-area { flex:1; }
+  .card-title { font-size:15px; font-weight:600; color:var(--text); margin-bottom:6px; }
+  .card-badges { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .card-badges .stars { font-size:12px; color:var(--warning); letter-spacing:1px; }
+  .card-domain { font-size:12px; color:var(--text-tertiary); background:#f5f7fa; padding:2px 8px; border-radius:4px; }
+  .card-toggle { flex-shrink:0; color:var(--text-tertiary); font-size:14px; transition:transform 0.3s; margin-top:4px; }
+  .intel-card.expanded .card-toggle { transform:rotate(180deg); }
+  .card-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+  .intel-card.expanded .card-body { max-height:3000px; }
+  .card-content { padding:0 20px 18px 20px; border-top:1px solid var(--border); padding-top:16px; }
+  .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; }
+  .field { display:flex; flex-direction:column; gap:4px; }
+  .field.full { grid-column:1 / -1; }
+  .field-label { font-size:12px; font-weight:600; color:var(--text-tertiary); letter-spacing:0.5px; }
+  .field-value { font-size:13px; color:var(--text-secondary); line-height:1.7; }
+  .field-value a { color:var(--primary); text-decoration:none; word-break:break-all; }
+  .field-value a:hover { text-decoration:underline; }
+  .field-value .tech-list { padding-left:0; list-style:none; }
+  .field-value .tech-list li { padding:2px 0; padding-left:18px; position:relative; }
+  .field-value .tech-list li::before { content:attr(data-num); position:absolute; left:0; font-weight:700; color:var(--primary); }
+  @media (max-width:768px) { .field-grid { grid-template-columns:1fr; } .dim-grid { grid-template-columns:repeat(2,1fr); } table { font-size:12px; } thead th,tbody td { padding:8px 6px; } }
+
+  html { scroll-behavior: smooth; }
+  .td-title a { color: inherit; text-decoration: none; }
+  .td-title a:hover { color: var(--primary); text-decoration: underline; }
+  .top-signals-panel { background:var(--card-bg); border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; box-shadow:var(--shadow); }
+  .top-signals-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .top-signals-title { font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .top-signals-title::before { content:''; width:4px; height:18px; background:var(--warning); border-radius:2px; }
+  .top-signals-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  .signal-card { background:linear-gradient(135deg,#f5f7fa,#fafafa); border-radius:8px; padding:12px 14px; border-left:3px solid var(--success); transition:box-shadow 0.3s; }
+  .signal-card:hover { box-shadow:var(--shadow-hover); }
+  .signal-card .sig-rank { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:var(--success); border-radius:50%; width:18px; height:18px; text-align:center; line-height:18px; margin-right:6px; }
+  .signal-card .sig-title { font-size:13px; font-weight:600; color:var(--text); line-height:1.4; }
+  .signal-card .sig-tags { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:4px; margin-top:6px; }
+  .signal-card .sig-dim { font-size:11px; background:#f0f9eb; color:#67c23a; border-radius:4px; padding:1px 6px; }
+  .signal-card .sig-stars { font-size:12px; color:#e6a23c; }
+  .signal-card .sig-key { font-size:11px; color:var(--text-secondary); line-height:1.5; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>智能终端硬件情报日报 · 2026-12-31</h1>
+    <div class="subtitle">采集口径：8类智能终端（平板/手机/智能手表/AR-VR眼镜/无线充/智能音箱/笔记本电脑/AI耳机·耳穿戴） | 搜索窗口60天 | 国内15条 + 国际15条</div>
+    <div class="meta">
+      <span class="meta-badge">总情报 30条</span>
+      <span class="meta-badge">国内 15条</span>
+      <span class="meta-badge">国际 15条</span>
+      <span class="meta-badge">信源 A-E级</span>
+      <span class="meta-badge">搜索窗口 60天</span>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">30</div><div class="stat-label">总情报数</div></div>
+    <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">A级信源</div></div>
+    <div class="stat-item"><div class="stat-num">21</div><div class="stat-label">B级信源</div></div>
+    <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">覆盖产品类别</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">五星条数</div></div>
+  </div>
+
+  <!-- Dimension Coverage Panel -->
+  <div class="dim-panel">
+    <div class="dim-header">
+      <div class="dim-title">技术维度覆盖面板</div>
+      <div class="dim-counter"><span class="dim-num">15</span><span class="dim-total"> / 16 维度</span></div>
+    </div>
+    <div class="dim-bar"><div class="dim-bar-fill" style="width:93.75%"></div></div>
+    <div class="dim-grid">
+      <div class="dim-chip on">SoC/芯片 <span class="dim-count">8条</span></div><div class="dim-chip on">显示/OLED <span class="dim-count">12条</span></div><div class="dim-chip on">电池/快充 <span class="dim-count">12条</span></div><div class="dim-chip on">散热 <span class="dim-count">3条</span></div><div class="dim-chip on">无线通信 <span class="dim-count">10条</span></div><div class="dim-chip on">音频 <span class="dim-count">5条</span></div><div class="dim-chip on">摄像头 <span class="dim-count">4条</span></div><div class="dim-chip on">结构/工艺 <span class="dim-count">12条</span></div><div class="dim-chip on">传感器 <span class="dim-count">7条</span></div><div class="dim-chip on">手写笔/触控 <span class="dim-count">3条</span></div><div class="dim-chip on">生物识别 <span class="dim-count">2条</span></div><div class="dim-chip on">AI/NPU <span class="dim-count">11条</span></div><div class="dim-chip off">马达/触觉 <span class="dim-count">0条</span></div><div class="dim-chip on">折叠屏 <span class="dim-count">1条</span></div><div class="dim-chip on">BMS/电源 <span class="dim-count">2条</span></div><div class="dim-chip on">认证/合规 <span class="dim-count">7条</span></div>
+    </div>
+  </div>
+
+  <!-- Top 5 Key Signals -->
+  <div class="top-signals-panel">
+    <div class="top-signals-header">
+      <div class="top-signals-title">今日重点信号 Top 5</div>
+      <div style="font-size:12px;color:var(--text-tertiary);">排序：星级降序→信源等级→状态优先→时间倒序</div>
+    </div>
+    <div class="top-signals-grid">
+            <div class="signal-card">
+        <div><span class="sig-rank">1</span><span class="sig-title">TOZO 预告 AI TOZO 开放式 AI 耳机与 AIVU OpenSight 开发者计划，支持 140+ 语种实时翻译</span></div>
+        <div class="sig-tags"><span class="sig-dim">AI/NPU</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">AI TOZO Open-Ear Smart Earbuds 标准版采用耳夹形态，通过「Hey TOZO」语音唤醒；计划</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">2</span><span class="sig-title">中科蓝讯披露 2027 音频芯片路线：BT898X 双核 RISC-V + NPU 基础功耗低于 4mA</span></div>
+        <div class="sig-tags"><span class="sig-dim">AI/NPU</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">BT898X 系列支持双核 RISC-V 及浮点运算，基础功耗优化至低于 4mA，加入 NPU 提升 AI 通话算法算力</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">3</span><span class="sig-title">内存涨价波及平板新品：AGM Pad P2 Active 日本版运行内存由 8GB 缩至 6GB 并致歉</span></div>
+        <div class="sig-tags"><span class="sig-dim">SoC/芯片</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">运行内存由 8GB 降至 6GB，存储均为 256GB，处理器与屏幕等其余硬件基本一致；新版预装 Android 17、</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">4</span><span class="sig-title">比特幻境年产 10 万台智能眼镜基地落地德清，NIMO 将首秀 EyeFit 自适应屈光系统</span></div>
+        <div class="sig-tags"><span class="sig-dim">显示/OLED</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">规划年产 10 万台，达产年收入约 1.5 亿元；NIMO 整机约 29g，0.06 英寸 MicroLED 微显示芯片</div>
+      </div>      <div class="signal-card">
+        <div><span class="sig-rank">5</span><span class="sig-title">LG 公布 2027 款 gram Pro 阵容：17 英寸 RTX 5060 独显机型仅重 1570 克</span></div>
+        <div class="sig-tags"><span class="sig-dim">结构/工艺</span><span class="sig-stars">★★★★</span></div>
+        <div class="sig-key">旗舰 17Z90VR：17 英寸 2880×1800 WQXGA+ IPS 触控屏、99% DCI-P3、RTX 506</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Table -->
+  <div class="summary-section">
+    <div class="section-title">今日概要表</div>
+    <table>
+      <thead><tr><th>#</th><th>标题</th><th>区域</th><th>领域</th><th>上市状态</th><th>信源</th><th>时间</th><th>重要度</th></tr></thead>
+      <tbody>
+<tr><td>1</td><td class="td-title"><a href="#card-1">荣耀畅玩 90 Pro 上架：第四代骁龙 4 + 8300mAh + 6.87 英寸 120Hz LCD，2599 元起</a></td><td><span class="td-region region-cn">国内</span></td><td>电池/快充/显示/OLED/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-30</td><td>★★★</td></tr>
+<tr><td>2</td><td class="td-title"><a href="#card-2">iQOO 16R 开启预约：预计 6.59 英寸 185Hz 中屏 + 9100mAh + 天玑 9600M 竞速版</a></td><td><span class="td-region region-cn">国内</span></td><td>显示/OLED/电池/快充/SoC/芯片/摄像头</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-30</td><td>★★★</td></tr>
+<tr><td>3</td><td class="td-title"><a href="#card-3">比特幻境年产 10 万台智能眼镜基地落地德清，NIMO 将首秀 EyeFit 自适应屈光系统</a></td><td><span class="td-region region-cn">国内</span></td><td>显示/OLED/结构/工艺/传感器</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-30</td><td>★★★★</td></tr>
+<tr><td>4</td><td class="td-title"><a href="#card-4">心眸科技 Moonix 确认 CES 2027 试戴：14.9g 整机、16 小时续航与 4mm 镜腿</a></td><td><span class="td-region region-cn">国内</span></td><td>结构/工艺/电池/快充/摄像头/音频</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-12-30</td><td>★★★</td></tr>
+<tr><td>5</td><td class="td-title"><a href="#card-5">机械革命 CES 2027 预告暗示 22 核 44 线程 AMD「Medusa Point」旗舰处理器</a></td><td><span class="td-region region-cn">国内</span></td><td>SoC/芯片/散热/AI/NPU</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-30</td><td>★★★</td></tr>
+<tr><td>6</td><td class="td-title"><a href="#card-6">英特尔酷睿 Ultra 9 4950H 跑分首秀：Nova Lake-H 16 核、5.2GHz 睿频</a></td><td><span class="td-region region-cn">国内</span></td><td>SoC/芯片/AI/NPU</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-31</td><td>★★★</td></tr>
+<tr><td>7</td><td class="td-title"><a href="#card-7">中科蓝讯披露 2027 音频芯片路线：BT898X 双核 RISC-V + NPU 基础功耗低于 4mA</a></td><td><span class="td-region region-cn">国内</span></td><td>AI/NPU/音频/无线通信/SoC/芯片</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-a">A</span></td><td>2026-12-30</td><td>★★★★</td></tr>
+<tr><td>8</td><td class="td-title"><a href="#card-8">惠科首个全色系 M-LED 芯片制造基地在四川南充点亮，一期投资 31 亿元</a></td><td><span class="td-region region-cn">国内</span></td><td>显示/OLED/结构/工艺</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-29</td><td>★★★</td></tr>
+<tr><td>9</td><td class="td-title"><a href="#card-9">京东方墨西哥工厂发生火灾，初步评估直接财产损失不超过 6500 万美元</a></td><td><span class="td-region region-cn">国内</span></td><td>显示/OLED/认证/合规</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-29</td><td>★★★</td></tr>
+<tr><td>10</td><td class="td-title"><a href="#card-10">学而思学习中心独家落地鸿蒙平板教育空间：系统级双空间隔离与 23 年教研内容</a></td><td><span class="td-region region-cn">国内</span></td><td>AI/NPU/认证/合规</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-28</td><td>★★★</td></tr>
+<tr><td>11</td><td class="td-title"><a href="#card-11">努比亚 WATCH GT Pro 今日 10:00 开售：1.43 英寸 AMOLED + 450mAh，30 天长续航，649 元</a></td><td><span class="td-region region-cn">国内</span></td><td>电池/快充/显示/OLED/AI/NPU/传感器</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-31</td><td>★★★</td></tr>
+<tr><td>12</td><td class="td-title"><a href="#card-12">荣耀平板 X10 Note 全渠道开售：7.5 英寸 120Hz LCD + 9000mAh + 5G 双卡，国补 1614.15 元起</a></td><td><span class="td-region region-cn">国内</span></td><td>显示/OLED/电池/快充/无线通信/生物识别/结构/工艺</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-30</td><td>★★★★</td></tr>
+<tr><td>13</td><td class="td-title"><a href="#card-13">杰科 Q30 黑金版首款原生搭载 HUAWEI Hi Play：7.1.4 单箱全景声与 192kHz/24bit 投播</a></td><td><span class="td-region region-cn">国内</span></td><td>音频/无线通信/认证/合规</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-30</td><td>★★★★</td></tr>
+<tr><td>14</td><td class="td-title"><a href="#card-14">深圳 Mibro 发布 Ciora 超薄智能手表：6.6mm 机身 + AMOLED 曲面玻璃 + 一键 SOS，89.99 美元</a></td><td><span class="td-region region-cn">国内</span></td><td>显示/OLED/传感器/生物识别/结构/工艺/无线通信</td><td class="td-status"></td><td><span class="source-tag source-a">A</span></td><td>2026-12-30</td><td>★★★</td></tr>
+<tr><td>15</td><td class="td-title"><a href="#card-15">联想拯救者 200W 氮化镓三 C 口适配器 C200 Pro 开售：单口最高 140W，399 元</a></td><td><span class="td-region region-cn">国内</span></td><td>电池/快充/BMS/电源/认证/合规</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-28</td><td>★★★</td></tr>
+<tr><td>16</td><td class="td-title"><a href="#card-16">内存涨价波及平板新品：AGM Pad P2 Active 日本版运行内存由 8GB 缩至 6GB 并致歉</a></td><td><span class="td-region region-intl">国际</span></td><td>SoC/芯片/电池/快充/认证/合规</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-31</td><td>★★★★</td></tr>
+<tr><td>17</td><td class="td-title"><a href="#card-17">苹果 iPhone Air 2 机模曝光：补上第二颗摄像头，黑白双色，或 2027 年春季发布</a></td><td><span class="td-region region-intl">国际</span></td><td>摄像头/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-31</td><td>★★★</td></tr>
+<tr><td>18</td><td class="td-title"><a href="#card-18">KiWear Lite / Lite Plus 手势智能指环 1 月 7 日发布：较初代减重 60%、变薄 30%</a></td><td><span class="td-region region-intl">国际</span></td><td>传感器/结构/工艺/无线通信</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-12-30</td><td>★★★</td></tr>
+<tr><td>19</td><td class="td-title"><a href="#card-19">LG 公布 2027 款 gram Pro 阵容：17 英寸 RTX 5060 独显机型仅重 1570 克</a></td><td><span class="td-region region-intl">国际</span></td><td>结构/工艺/散热/电池/快充/AI/NPU</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-30</td><td>★★★★</td></tr>
+<tr><td>20</td><td class="td-title"><a href="#card-20">TOZO 预告 AI TOZO 开放式 AI 耳机与 AIVU OpenSight 开发者计划，支持 140+ 语种实时翻译</a></td><td><span class="td-region region-intl">国际</span></td><td>AI/NPU/音频/无线通信/传感器</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-a">A</span></td><td>2026-12-30</td><td>★★★★</td></tr>
+<tr><td>21</td><td class="td-title"><a href="#card-21">Garmin Instinct 4 Pro / Solar 曝将于 CES 2027 发布，加入表上地图与更强处理器</a></td><td><span class="td-region region-intl">国际</span></td><td>SoC/芯片/传感器/电池/快充</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-c">C</span></td><td>2026-12-29</td><td>★★★</td></tr>
+<tr><td>22</td><td class="td-title"><a href="#card-22">三星 Galaxy Z Fold 9 系列曝重新支持 S Pen，三星笔记 4.4.51.9 代码出现 F98 新设备</a></td><td><span class="td-region region-intl">国际</span></td><td>折叠屏/手写笔/触控/AI/NPU</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-28</td><td>★★★</td></tr>
+<tr><td>23</td><td class="td-title"><a href="#card-23">联想 Googlebook Duet 13 曝光：13 英寸可拆平板 + 双 USB-C + 磁吸手写笔，传 1 月 CES 2027 发布</a></td><td><span class="td-region region-intl">国际</span></td><td>SoC/芯片/显示/OLED/无线通信/手写笔/触控/AI/NPU/结构/工艺</td><td class="td-status"><span class="status-tag status-coming">即将上市</span></td><td><span class="source-tag source-b">B</span></td><td>2026-11-15</td><td>★★★</td></tr>
+<tr><td>24</td><td class="td-title"><a href="#card-24">Ixana 将在 CES 2027 演示 Wi-R 人体电场通信芯片：眼镜向手机连续传第一视角视频</a></td><td><span class="td-region region-intl">国际</span></td><td>无线通信/传感器/电池/快充</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-c">C</span></td><td>2026-12-30</td><td>★★★</td></tr>
+<tr><td>25</td><td class="td-title"><a href="#card-25">Frore 发布 AirJet Mini G3 固态主动散热芯片：同体积解热能力由 7.5W 提升至 10W</a></td><td><span class="td-region region-intl">国际</span></td><td>散热/结构/工艺/BMS/电源</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-30</td><td>★★★★</td></tr>
+<tr><td>26</td><td class="td-title"><a href="#card-26">三星显示与 Everysight 合作开发下一代 AR 眼镜显示：RGB OLEDoS 面板 + BEAM1 投影光学</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/结构/工艺/摄像头</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-29</td><td>★★★</td></tr>
+<tr><td>27</td><td class="td-title"><a href="#card-27">韩国显示产业协会预计 2027 全球显示市场仅微增 0.1%，芯片涨价与客户压价双重夹击</a></td><td><span class="td-region region-intl">国际</span></td><td>显示/OLED/认证/合规</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-b">B</span></td><td>2026-12-28</td><td>★★★</td></tr>
+<tr><td>28</td><td class="td-title"><a href="#card-28">Souler AI Character Speaker 退款后转向 Holopod，计划 2027 年 1 月初 CES 期间开启众筹</a></td><td><span class="td-region region-intl">国际</span></td><td>音频/AI/NPU</td><td class="td-status"><span class="status-tag status-progress">进行中</span></td><td><span class="source-tag source-c">C</span></td><td>2026-12-23</td><td>★★★</td></tr>
+<tr><td>29</td><td class="td-title"><a href="#card-29">THL MagCharge MC01-B 七合一充电底座：25W Qi2.2 磁吸 + 闹钟 + 夜灯</a></td><td><span class="td-region region-intl">国际</span></td><td>电池/快充/认证/合规/无线通信</td><td class="td-status"></td><td><span class="source-tag source-a">A</span></td><td>2026-12-28</td><td>★★★</td></tr>
+<tr><td>30</td><td class="td-title"><a href="#card-30">亚马逊 Alexa Tablet 11 年末降至 199.99 美元：11 英寸 2.5K 90Hz + 8GB 内存 + Android 16 原生 Google Play</a></td><td><span class="td-region region-intl">国际</span></td><td>SoC/芯片/显示/OLED/电池/快充/无线通信/手写笔/触控/AI/NPU</td><td class="td-status"></td><td><span class="source-tag source-b">B</span></td><td>2026-12-08</td><td>★★★★</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Domestic Intelligence -->
+  <div class="intel-section">
+    <div class="section-title">一、国内情报（15条）</div>
+      <div class="intel-cards">
+<!-- Card 1: 荣耀畅玩 90 Pro 上架：第四代骁龙 4 + 8300mAh + 6.87 英寸 120Hz LCD，2599 元起 -->
+      <div class="intel-card cn expanded" id="card-1">
+        <div class="card-header" onclick="toggleCard('card-1')">
+          <div class="card-num">1</div>
+          <div class="card-title-area">
+            <div class="card-title">荣耀畅玩 90 Pro 上架：第四代骁龙 4 + 8300mAh + 6.87 英寸 120Hz LCD，2599 元起</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">电池/快充/显示/OLED/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新机上架/规格披露</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（荣耀商城商品页 + IT之家报道）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">第四代骁龙 4；6.87 英寸 120Hz LCD，1592×720，860nit Typical/1020nit HBM；8300mAh（典型值）；6GB+256GB 2599 元、8GB+256GB 2899 元；168.3×78.54×8.30mm/216.5g；IP68/69/69K</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">8300mAh 大电池配第四代骁龙 4，主打长续航入门档</li><li data-num="②">6.87 英寸 720P 120Hz LCD，典型亮度 860nit、HBM 1020nit</li><li data-num="③">后置 5000 万像素单摄与前置 500 万像素，全场景 NFC</li><li data-num="④">IP68/IP69/IP69K 防尘抗水，机身厚 8.30mm、重 216.5g</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">把 8300mAh 电池与满级防尘防水压到 2599 元档，显示入门机续航与可靠性配置继续上探，将挤压同价位竞品定义空间。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">手机与跨界小平板入门档需对照其 8300mAh 在 8.3mm/216.5g 机身内的能量密度与防护成本取舍。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">荣耀 / 畅玩 90 Pro</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/050/022.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-30 20:58 依据荣耀商城上架页面整理，商城当前显示「到货通知」。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">页面为到货通知状态，正式开售日期尚未公布；最大快充功率原文未完整显示，不补写。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 2: iQOO 16R 开启预约：预计 6.59 英寸 185Hz 中屏 + 9100mAh + 天玑 9600M 竞速版 -->
+      <div class="intel-card cn" id="card-2">
+        <div class="card-header" onclick="toggleCard('card-2')">
+          <div class="card-num">2</div>
+          <div class="card-title-area">
+            <div class="card-title">iQOO 16R 开启预约：预计 6.59 英寸 185Hz 中屏 + 9100mAh + 天玑 9600M 竞速版</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/电池/快充/SoC/芯片/摄像头</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品预约/规格预热</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（电商平台预约页 + IT之家援引博主爆料）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">预计 6.59 英寸 185Hz 中屏、9100mAh 电池；独家定制天玑 9600M 竞速版 + 独显芯片 Q；200MP 大底主摄 + 50MP 索尼潜望长焦；支持上百款 185FPS 游戏；售价与发布时间未公布</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">6.59 英寸 185Hz 中屏，配合独显芯片 Q 支持上百款 185FPS 游戏</li><li data-num="②">9100mAh 超大电池，称同尺寸机型中电池容量最大</li><li data-num="③">独家定制天玑 9600M 竞速版平台</li><li data-num="④">200MP 大底主摄加 50MP 索尼潜望长焦影像组合</li><li data-num="⑤">预约赠 vivo TWS A5 耳机与 4 年电池宝等权益</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">185Hz 高刷与 9100mAh 在中屏机身同时落地，叠加定制芯片与独显，指向中端电竞手机将高帧率与大电池作为核心卖点。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">手机与电竞小平板需评估 185Hz 面板、独显插帧与超大电池在 6.59 英寸机身的热设计与重量平衡。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">iQOO / 16R</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/049/653.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-30 12:10 依据电商预约页及此前博主爆料汇总，明确标注核心规格为「预计」。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">芯片、屏幕、电池与影像参数均来自爆料口径，iQOO 尚未官方确认，待发布会核验。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 3: 比特幻境年产 10 万台智能眼镜基地落地德清，NIMO 将首秀 EyeFit 自适应屈光系统 -->
+      <div class="intel-card cn" id="card-3">
+        <div class="card-header" onclick="toggleCard('card-3')">
+          <div class="card-num">3</div>
+          <div class="card-title-area">
+            <div class="card-title">比特幻境年产 10 万台智能眼镜基地落地德清，NIMO 将首秀 EyeFit 自适应屈光系统</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/结构/工艺/传感器</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">产能基地签约/光学技术预告</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（德清发布 + 艾邦 AR/VR 网整理）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">规划年产 10 万台，达产年收入约 1.5 亿元；NIMO 整机约 29g，0.06 英寸 MicroLED 微显示芯片，功耗较同类方案低约 70%，体全息光波导，月销数千台；EyeFit 通过两片光学元件微位移动态改变屈光度</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">NIMO 采用 0.06 英寸 MicroLED 微显示芯片（诺视科技）与体全息光波导，整机约 29g</li><li data-num="②">EyeFit 自适应屈光系统用镜片内两片光学元件微小位移动态改变屈光度，目标是「一片镜片多种处方」</li><li data-num="③">已与 LOHO 合作推出 29g 全息近视眼镜并进入线下门店，与雅视光学达成制造与渠道合作</li><li data-num="④">德清基地覆盖研发与产线导入，缩短量产爬坡周期</li><li data-num="⑤">CES 2027 展位 LVCC 中央馆 27134，现场提供 EyeFit 试戴</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">「一片镜片适配多度数」直接针对智能眼镜配镜成本高、定制周期长的关键堵点，10 万台级产能签约表明从爆款试销转向规模化制造。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">AR 眼镜产品线需评估自适应屈光模组的厚度、功耗、良率与验光链路，可与自有渠道配镜能力结合评估。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">比特幻境 / NIMO</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.abvr360.com/a/35314" target="_blank">艾邦 AR/VR 网</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">艾邦 AR/VR 网 12-30 综合德清发布与艾邦智造信息，含基地投资规模、NIMO 规格与 EyeFit 技术原理。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">EyeFit 仍处技术展示阶段，价格、发售日期与搭载机型均未公布；量产能力以产线实际达产为准。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 4: 心眸科技 Moonix 确认 CES 2027 试戴：14.9g 整机、16 小时续航与 4mm 镜腿 -->
+      <div class="intel-card cn" id="card-4">
+        <div class="card-header" onclick="toggleCard('card-4')">
+          <div class="card-num">4</div>
+          <div class="card-title-area">
+            <div class="card-title">心眸科技 Moonix 确认 CES 2027 试戴：14.9g 整机、16 小时续航与 4mm 镜腿</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">结构/工艺/电池/快充/摄像头/音频</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">展会新品预热/规格披露</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（Moonix 官网参数 + 维科号展商盘点）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">标准款整机约 14.9g，续航约 16 小时，4mm 纤细镜腿与模块化镜框；标准版侧重音频记录与 AI 问答，支持即时翻译、提醒与语音问答；Pro 版增加高清摄像头与音视频记录；Eureka Park G 厅 63330 展位</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">标准款整机约 14.9g，采用 4mm 纤细镜腿与模块化镜框</li><li data-num="②">续航约 16 小时，侧重全天候佩戴与音频记录</li><li data-num="③">标准版支持即时翻译、提醒与语音问答，Pro 版增加高清摄像头与音视频记录</li><li data-num="④">CES 2027 在威尼斯人会展中心 Eureka Park 63330 展位开放试戴</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">14.9g 与 16 小时续航把无显示 AI 眼镜的佩戴负担与补能频率同时下压，模块化镜框为近视配镜与外观定制提供新路径。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">AI/AR 眼镜需对照 14.9g 重量分配、4mm 镜腿内电池与声学器件堆叠方案，作为轻量无显示形态的对标基线。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">心眸科技 / Moonix</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://mp.ofweek.com/wearable/a456714170707" target="_blank">维科号（追焦Focus XR）</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">维科号 12-30 14:20 发布 CES 2027 XR 展商盘点，引用 Moonix 官网标准款参数。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">展会试戴预告，未提供量产上市时间与售价；参数以厂商官网为准。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 5: 机械革命 CES 2027 预告暗示 22 核 44 线程 AMD「Medusa Point」旗舰处理器 -->
+      <div class="intel-card cn" id="card-5">
+        <div class="card-header" onclick="toggleCard('card-5')">
+          <div class="card-num">5</div>
+          <div class="card-title-area">
+            <div class="card-title">机械革命 CES 2027 预告暗示 22 核 44 线程 AMD「Medusa Point」旗舰处理器</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/散热/AI/NPU</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">展前预热/平台信号</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（机械革命预告海报 + AMD 产品规划口径）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">海报为蛇发女妖手捧 44 枚芯片矩阵，指向 22 核 44 线程 AMD 旗舰 Medusa Point（预计锐龙 AI 9 590HX）；4×Zen6 + 4×Zen6c + 2×Zen6 LP 的 N3P 主芯片 + N2P 12 核 Zen6 CCD，主芯片集成 8CU 新架构核显</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">预计为 22 核 44 线程旗舰移动处理器，采用 N3P 主芯片加 N2P 12 核 Zen 6 CCD 的双芯片封装</li><li data-num="②">主芯片核心组合为 4×Zen6 + 4×Zen6c + 2×Zen6 LP，并集成 8CU 新架构核显</li><li data-num="③">核心规模决定其更可能用于高性能游戏本而非一般核显轻薄本</li><li data-num="④">机械革命以 44 枚芯片矩阵海报进行 CES 2027 展前预热</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">双芯混合工艺与 22 核规模标志 AMD 2027 移动平台向桌面级多核靠拢，会改变高端游戏本的散热与功耗设计边界。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">笔记本平台路线需提前评估 22 核双芯片封装的供电、均热板与机身厚度约束，作为 2027 旗舰游戏本规划输入。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">机械革命 / AMD</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/049/916.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-30 17:31 解析机械革命 CES 2027 展前预告海报，并结合 AMD 产品规划给出型号推断。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">处理器型号与规格为结合产品规划的行业推断，AMD 与机械革命均未正式确认具体机型与参数。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 6: 英特尔酷睿 Ultra 9 4950H 跑分首秀：Nova Lake-H 16 核、5.2GHz 睿频 -->
+      <div class="intel-card cn" id="card-6">
+        <div class="card-header" onclick="toggleCard('card-6')">
+          <div class="card-num">6</div>
+          <div class="card-title-area">
+            <div class="card-title">英特尔酷睿 Ultra 9 4950H 跑分首秀：Nova Lake-H 16 核、5.2GHz 睿频</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/AI/NPU</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">跑分库曝光/移动平台规格</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（GeekBench 6.4.0 数据库 + Wccftech/IT之家报道）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">GeekBench 6.4.0 单核 2676 分、多核 16766 分；Nova Lake-H 家族高端移动芯片首次现身；16 核 16 线程，睿频 5.2GHz</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">属于英特尔下一代 Nova Lake-H 移动平台，为此前曝光中首次出现的高端移动型号</li><li data-num="②">16 核 16 线程设计，最高睿频 5.2GHz</li><li data-num="③">GeekBench 6.4.0 单核 2676、多核 16766</li><li data-num="④">与此前大量 Nova Lake-S 桌面版曝光形成区分</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">Nova Lake-H 首次给出可核对的移动跑分与核心规格，为 2027 高端 AI PC 的单多核性能基线提供实测参照。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">笔记本平台选型需把 Nova Lake-H 与 AMD Medusa Point 放进同一代际对比，评估 NPU、散热与整机功耗预算。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">英特尔 / 酷睿 Ultra 9 4950H</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-31</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/050/090.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-31 09:05 援引 Wccftech 12-30 博文，报道 GeekBench 数据库条目与规格推断。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">核心组合细节为「据信」推断，英特尔未官方发布该型号；跑分工程机状态未知。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 7: 中科蓝讯披露 2027 音频芯片路线：BT898X 双核 RISC-V + NPU 基础功耗低于 4mA -->
+      <div class="intel-card cn" id="card-7">
+        <div class="card-header" onclick="toggleCard('card-7')">
+          <div class="card-num">7</div>
+          <div class="card-title-area">
+            <div class="card-title">中科蓝讯披露 2027 音频芯片路线：BT898X 双核 RISC-V + NPU 基础功耗低于 4mA</div>
+            <div class="card-badges">
+              <span class="source-tag source-a">A</span>
+              <span class="card-domain">AI/NPU/音频/无线通信/SoC/芯片</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">上市公司 IR 披露/芯片路线图</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（上交所公告原文 + 网易财经转载）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">BT898X 系列支持双核 RISC-V 及浮点运算，基础功耗优化至低于 4mA，加入 NPU 提升 AI 通话算法算力并降低通话功耗；BT900X 支持蓝牙 6.0 双模与 LE Audio，双核 RISC-V + Hi-Fi 5 DSP + NPU，面向高端头戴 ANC 与高阶音箱；2026Q3 智能穿戴品类营收同比增约 62.52%、占比近 11%</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">BT898X 采用双核 RISC-V 与浮点运算，基础功耗低于 4mA 并集成 NPU 单元</li><li data-num="②">BT900X 支持蓝牙 6.0 双模与 LE Audio，集成 Hi-Fi 5 DSP 与 NPU，面向高端头戴降噪耳机与高阶音箱</li><li data-num="③">BT897X、BT891X 已覆盖荣耀、倍思、绿联等品牌耳机项目</li><li data-num="④">AB6003G 通过 Wi-Fi 联盟认证，支撑 AI 玩具与 Wi-Fi 智能音箱方案</li><li data-num="⑤">AB579X 单芯片视频方案已进入入门智能眼镜量产</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">以低于 4mA 的基础功耗把 NPU 下放到量产耳机芯片，说明端侧音频 AI 正从旗舰专属向中端普及，直接影响 2027 耳机 BOM 与续航定义。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">AI 耳机·耳穿戴需将 BT898X/BT900X 纳入端侧 NPU 与 LE Audio 选型池，对照独立算力、功耗与品牌客户导入节奏。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">中科蓝讯 / BT898X、BT900X</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://data.eastmoney.com/notices/detail/688332/AN202612301833379549.html" target="_blank">东方财富网（上市公司公告）</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">中科蓝讯 2026-015 投资者关系活动记录表，公告日期 12-30，调研时间 12-22，披露 2027 芯片规划。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">公告为 2027 年产品规划，具体量产与客户导入时间未披露；A 级为上市公司法定信披原文。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 8: 惠科首个全色系 M-LED 芯片制造基地在四川南充点亮，一期投资 31 亿元 -->
+      <div class="intel-card cn" id="card-8">
+        <div class="card-header" onclick="toggleCard('card-8')">
+          <div class="card-num">8</div>
+          <div class="card-title-area">
+            <div class="card-title">惠科首个全色系 M-LED 芯片制造基地在四川南充点亮，一期投资 31 亿元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">面板/发光芯片产线投产</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（惠科官方宣布 + IT之家报道）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">规划占地 475 亩，一期投资 31 亿元；建设 4 英寸全色系 M-LED 芯片生产线，设计月产能 15 万片；覆盖外延生长、芯片制造与封装；支持更小点间距直显与精细化分区控光背光</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">全色系 M-LED 微型发光器件覆盖外延生长、芯片制造与封装关键工艺</li><li data-num="②">一期 4 英寸产线设计月产能 15 万片，面向高分辨率直显与精细分区控光背光</li><li data-num="③">强化发光芯片与显示背板、封装、模组及终端产品的技术协同</li><li data-num="④">可为中尺寸高亮、高对比平板背光与直显产品提供国产化器件供给</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">31 亿元级 M-LED 芯片产能落地，意味着国产全色系微发光器件从样品走向规模化制造，将影响未来 1-2 年中高端平板背光分区数与直显成本。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">平板显示与背光选型需跟踪 M-LED 分区控光方案的量产良率与成本曲线，作为 Mini LED 之外的下一代背光候选。按面板供应链信号归入平板类，非整机新品。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">惠科 HKC / 南充惠科芯晶显示</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-29</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/049/230.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-29 16:57 援引惠科官方宣布，报道南充 M-LED 芯片项目一期点亮及产能规划。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">项目一期仅为点亮，月产能 15 万片为设计值，量产爬坡与终端采用客户尚未披露；归类理由：面板上游供应链信号，按既往口径补平板配额。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 9: 京东方墨西哥工厂发生火灾，初步评估直接财产损失不超过 6500 万美元 -->
+      <div class="intel-card cn" id="card-9">
+        <div class="card-header" onclick="toggleCard('card-9')">
+          <div class="card-num">9</div>
+          <div class="card-title-area">
+            <div class="card-title">京东方墨西哥工厂发生火灾，初步评估直接财产损失不超过 6500 万美元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/认证/合规</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">供应链产能风险事件</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（京东方公告/通报 + IT之家报道）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">初步评估直接财产损失不超过 6500 万美元；工厂位于墨西哥；具体受损产线与复产时间待评估</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">火灾发生在京东方墨西哥制造基地，初步财产损失评估上限 6500 万美元</li><li data-num="②">事件涉及海外面板后段/模组产能，需关注对北美客户平板与笔记本面板交付的连带影响</li><li data-num="③">复产节奏与保险赔付尚在评估中</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">面板厂海外基地突发事件会传导到 2027Q1 平板与笔电面板交付及报价，叠加存储涨价，对整机 BOM 与上市节奏构成扰动。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">平板与笔电供应链需核查是否涉及该基地供货批次，并预留面板交期与备选产能方案。按面板供应链信号归入平板类，非整机新品。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">京东方 BOE</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-29</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/049/402.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-29 报道京东方墨西哥工厂火灾及初步财产损失评估。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">受损产线具体品类与复产时间未披露，不作进一步推断；归类理由：面板供应链风险信号，补平板配额。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 10: 学而思学习中心独家落地鸿蒙平板教育空间：系统级双空间隔离与 23 年教研内容 -->
+      <div class="intel-card cn" id="card-10">
+        <div class="card-header" onclick="toggleCard('card-10')">
+          <div class="card-num">10</div>
+          <div class="card-title-area">
+            <div class="card-title">学而思学习中心独家落地鸿蒙平板教育空间：系统级双空间隔离与 23 年教研内容</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">AI/NPU/认证/合规</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">生态合作/系统级内容嵌入</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（IT之家报道 + 好未来权益公告）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">需 HarmonyOS 6.1.0.135 SP9 及以上；四指一滑进入独立学习空间；账号、数据与应用与主空间隔离；学而思 23 年教研沉淀与 AI 学习工具融入系统；好未来近期免费提供价值 500 元会员权益</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">教育空间非独立 App 预装，而是依托鸿蒙系统能力做系统级嵌入</li><li data-num="②">四指一滑手势快速切换学习空间，账号、数据与应用与主空间相互隔离</li><li data-num="③">主空间社交通知、娱乐推送与游戏不进入学习空间，家庭共享一台平板</li><li data-num="④">学而思体系化学习内容在鸿蒙平板上独家提供，基础权益长期免费开放</li><li data-num="⑤">配套 AI 学习工具覆盖学、练、测环节</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">教育内容从「装一个 App」升级为系统级双空间隔离，直接回应家长对平板分心与单独购学习机成本的双重顾虑，提升存量平板教育场景价值。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">平板教育版与系统分区设计可参考其四指一滑入口、主空间数据隔离与内容方系统级合作的落地方式；对招投标教育方案亦有参照价值。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">华为 / 好未来学而思</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-28</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/048/618.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-28 报道学而思学习中心正式独家落地鸿蒙平板教育空间，含升级版本门槛与会员权益说明。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">属内容与系统生态合作，非新硬件发布；具体支持机型清单以华为教育空间入口为准。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 11: 努比亚 WATCH GT Pro 今日 10:00 开售：1.43 英寸 AMOLED + 450mAh，30 天长续航，649 元 -->
+      <div class="intel-card cn" id="card-11">
+        <div class="card-header" onclick="toggleCard('card-11')">
+          <div class="card-num">11</div>
+          <div class="card-title-area">
+            <div class="card-title">努比亚 WATCH GT Pro 今日 10:00 开售：1.43 英寸 AMOLED + 450mAh，30 天长续航，649 元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">电池/快充/显示/OLED/AI/NPU/传感器</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">正式开售/价格落地</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（京东商品页 + IT之家报道）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">1.43 英寸 AMOLED，466×466、326PPI、视觉占比 87%；450mAh 电池，最长 30 天、经典 12 天；100+ 运动模式；金属表圈+碳纤维纹理饰板；活动到手价 649 元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">圆形金属表圈配碳纤维纹理饰板与红色饰圈功能旋钮</li><li data-num="②">1.43 英寸 466×466 AMOLED 屏，326PPI 与 87% 视觉占比</li><li data-num="③">450mAh 电池实现最长 30 天、经典模式 12 天续航</li><li data-num="④">睡眠、血氧、心率监测与 100+ 运动模式</li><li data-num="⑤">搭载定制健康大模型数据库，AI 生成个人健康数据与健身、饮食建议</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">从 799 元预约转为 649 元开售，把 30 天长续航与 AI 健康建议下探到六百元档，显示入门长续航手表竞争加剧。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">手表产品线可对照其 450mAh 与 1.43 英寸 AMOLED 组合的续航效率，以及健康大模型在低价位的落地形态。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">努比亚 / WATCH GT Pro</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-31</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/050/093.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-31 09:18 依据京东商品页报道当日 10:00 开售与活动到手价。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">为 12-26 上架预约后的开售价格与销售节点进展，产品本体与预约期规格一致。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 12: 荣耀平板 X10 Note 全渠道开售：7.5 英寸 120Hz LCD + 9000mAh + 5G 双卡，国补 1614.15 元起 -->
+      <div class="intel-card cn" id="card-12">
+        <div class="card-header" onclick="toggleCard('card-12')">
+          <div class="card-num">12</div>
+          <div class="card-title-area">
+            <div class="card-title">荣耀平板 X10 Note 全渠道开售：7.5 英寸 120Hz LCD + 9000mAh + 5G 双卡，国补 1614.15 元起</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/电池/快充/无线通信/生物识别/结构/工艺</span>
+              <span class="stars">★★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品正式开售/定价落地</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">3（IT之家 + 腾讯新闻转 PChome + 中关村在线）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">7.5 英寸 16:9 1080P 120Hz LTPS LCD，750nit；第四代骁龙 4；9000mAh + 45W；5G 双卡双待与插卡通话；177×101×7.9mm/278g；IP69K 与 SGS 五星抗跌；1899 元起，国补到手 1614.15 元起</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">7.5 英寸 120Hz LTPS LCD 直屏，750nit 峰值亮度并获莱茵低蓝光与无频闪认证</li><li data-num="②">第四代骁龙 4 平台，9000mAh 电池配 45W 有线充电与夜间充电保护</li><li data-num="③">支持 5G 双卡双待与内置听筒通话，侧边指纹、NFC 与双扬声器 400% 大音量</li><li data-num="④">MagicOS 11 长辈关怀模式，双击电源键关弹窗、远程协助与 AI 通话反诈、AI 换脸检测</li><li data-num="⑤">IP66/68/69/69K 防护与第四代太极缓震架构，官方 1.8 米大理石抗摔</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">以千元档把 5G 插卡通话、9000mAh 与 400% 音量做进 7.5 英寸小平板，明确切入银发与短剧场景，是「小平板大手机」跨界形态的量产定价样本。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">平板产品线可对照其 7.5 英寸单手握持尺寸、9000mAh 与 45W 的成本组合，以及长辈模式/AI 反诈对系统层功能定义的要求。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">荣耀 / 平板 X10 Note</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/049/482.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-30 10:19 依据荣耀官方商城与商品页报道，列出四个存储版本价格与主要规格。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">6GB+128GB 为线上渠道版本；高风险支付拦截需后续 OTA 升级支持。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 13: 杰科 Q30 黑金版首款原生搭载 HUAWEI Hi Play：7.1.4 单箱全景声与 192kHz/24bit 投播 -->
+      <div class="intel-card cn" id="card-13">
+        <div class="card-header" onclick="toggleCard('card-13')">
+          <div class="card-num">13</div>
+          <div class="card-title-area">
+            <div class="card-title">杰科 Q30 黑金版首款原生搭载 HUAWEI Hi Play：7.1.4 单箱全景声与 192kHz/24bit 投播</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">音频/无线通信/认证/合规</span>
+              <span class="stars">★★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">生态认证产品上市/无线音频协议</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（杰科/华为 Hi Play 生态公告 + 中关村在线报道）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">一体化 7.1.4 物理单元单箱全景声，20mm 号角式天空音单元 + 独立中置 + 5.5 英寸碳纤维低音，额定 200W；HUAWEI Hi Play 支持 192kHz/24bit 无损投播，传输带宽较蓝牙高 6 倍、较 AirPlay 高 4 倍；局域网 Wi-Fi 与无网 P2P 双模式</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">7.1.4 物理单元布局集成于单箱，无需多机组网与额外布线</li><li data-num="②">顶部 20mm 号角式天空音单元借天花板反射形成高度感，5.5 英寸碳纤维低音单元负责下潜</li><li data-num="③">原生集成 HUAWEI Hi Play 认证模块，支持 192kHz/24bit 超清母带无损投播</li><li data-num="④">传输带宽较蓝牙提升 6 倍、较 AirPlay 提升 4 倍，支持局域网 Wi-Fi 与无网 P2P 直连</li><li data-num="⑤">Q30 杏色原版及后续旗舰将分批 OTA 开放 Hi Play 投播</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">继蓝牙与 AirPlay 之后，鸿蒙生态以高带宽 Wi-Fi 无损投播切入高端家庭全景声，单箱 7.1.4 与 OTA 存量升级降低生态扩容门槛。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">智能音箱与家庭音频需评估 192kHz/24bit 无线链路对 Wi-Fi 带宽、多声道同步与整机 DSP 算力的要求，以及跨品牌 OTA 复用路径。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">杰科 GIEC / 华为 HUAWEI Hi Play</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://news.zol.com.cn/1290/12908347.html" target="_blank">中关村在线</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">中关村在线 12-30 报道杰科与 HUAWEI Hi Play 生态合作及 Q30 黑金版正式上市，含声学架构与协议参数。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">HUAWEI Hi Play 带宽倍数为厂商口径；Q30 原版 OTA 时间另行公布，未给出具体日期。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 14: 深圳 Mibro 发布 Ciora 超薄智能手表：6.6mm 机身 + AMOLED 曲面玻璃 + 一键 SOS，89.99 美元 -->
+      <div class="intel-card cn" id="card-14">
+        <div class="card-header" onclick="toggleCard('card-14')">
+          <div class="card-num">14</div>
+          <div class="card-title-area">
+            <div class="card-title">深圳 Mibro 发布 Ciora 超薄智能手表：6.6mm 机身 + AMOLED 曲面玻璃 + 一键 SOS，89.99 美元</div>
+            <div class="card-badges">
+              <span class="source-tag source-a">A</span>
+              <span class="card-domain">显示/OLED/传感器/生物识别/结构/工艺/无线通信</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品正式发布/上市定价</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（PR Newswire 官方通稿 + Mibro 官网产品页）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">机身厚度 6.6mm；AMOLED 屏配曲面康宁大猩猩玻璃，带疏水、疏油与抗刮涂层；双轴表耳；银色配皮革与硅胶表带、玫瑰金配金属与硅胶表带；100+ 运动模式；月经周期预测、睡眠与压力管理；一键 SOS 鸣响、紧急呼叫与实时位置共享；89.99 美元官网在售</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">6.6mm 超薄机身配合双轴表耳贴合腕部轮廓</li><li data-num="②">AMOLED 显示屏覆盖曲面康宁大猩猩玻璃，带疏水疏油与抗刮涂层</li><li data-num="③">健康管理含月经周期预测、睡眠监测、压力追踪与 100 余种运动模式</li><li data-num="④">一键 SOS 触发可听警报，并支持紧急呼叫与实时位置共享给指定联系人</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">把超薄形态、女性健康管理与个人安全功能做成 89.99 美元量产腕表，是入门智能手表在细分人群上的差异化配置样本。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">智能手表产品线可对照其 6.6mm 超薄结构、曲面玻璃成本与 SOS/位置共享组合，评估入门档安全功能的硬件与订阅成本。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Mibro（深圳正石信息）/ Ciora</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.prnewswire.com/news-releases/mibro-introduces-ciora-an-ultra-slim-smartwatch-blending-everyday-style-wellness-and-safety-for-women-302975836.html" target="_blank">PR Newswire</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">PR Newswire 12-30 03:00 ET 发布 Mibro 深圳官方通稿，给出厚度、显示、健康与安全功能及 89.99 美元售价。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方通稿未披露电池容量、屏幕尺寸、SoC 与防水等级；Amazon 渠道预计数周后上架。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 15: 联想拯救者 200W 氮化镓三 C 口适配器 C200 Pro 开售：单口最高 140W，399 元 -->
+      <div class="intel-card cn" id="card-15">
+        <div class="card-header" onclick="toggleCard('card-15')">
+          <div class="card-num">15</div>
+          <div class="card-title-area">
+            <div class="card-title">联想拯救者 200W 氮化镓三 C 口适配器 C200 Pro 开售：单口最高 140W，399 元</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">电池/快充/BMS/电源/认证/合规</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">充电配件开售/私有快充协议</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（联想官方渠道 + IT之家报道）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">总输出 200W MAX；三 USB-C 口，C1/C2 单口最高 68W、C3 单口最高 140W；支持 PD3.2、AVS、PPS、UFCS、QC3.0 等；拯救者游戏本 140W（20V 7A）、拯救者平板 68W、Moto 设备 125W 私有快充；附 1.5m 磁吸编织 C-C 线，399 元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">氮化镓方案，三 USB-C 口总输出 200W，C3 单口最高 140W</li><li data-num="②">支持 PD3.2、AVS、PPS、UFCS、QC3.0、FCP、AFC、PE、BC1.2 多协议</li><li data-num="③">针对联想生态提供游戏本 140W、平板 68W、Moto 125W 私有快充</li><li data-num="④">尺寸约 75×75×35mm，包装内含 1.5m 磁吸编织 C-C 线</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">一个适配器同时覆盖游戏本、平板与手机三档私有快充，显示终端厂商正用多口 GaN 充电器把跨设备补电体验绑进生态。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">平板与笔电配套充电选型需对照 68W 平板私有快充与 140W 笔记本功率分配策略，以及 AVS/PD3.2 的兼容性设计。按充电配件弹性归入无线充配额，属有线 GaN 适配器。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">联想 / 拯救者 C200 Pro</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-28</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/048/764.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-28 20:36 依据联想开售信息报道接口功率、协议与售价。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">该产品为有线氮化镓充电器，非 Qi 磁吸无线充；按既往「充电配件弹性归类」口径补无线充配额，归类理由见关联点。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+  </div>
+
+  <!-- International Intelligence -->
+  <div class="intel-section">
+    <div class="section-title">二、国际情报（15条）</div>
+      <div class="intel-cards">
+<!-- Card 16: 内存涨价波及平板新品：AGM Pad P2 Active 日本版运行内存由 8GB 缩至 6GB 并致歉 -->
+      <div class="intel-card intl" id="card-16">
+        <div class="card-header" onclick="toggleCard('card-16')">
+          <div class="card-num">16</div>
+          <div class="card-title-area">
+            <div class="card-title">内存涨价波及平板新品：AGM Pad P2 Active 日本版运行内存由 8GB 缩至 6GB 并致歉</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/电池/快充/认证/合规</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">BOM 成本传导/规格减配</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（AGM 官方新闻稿 + 腾讯新闻转 IT 时代网）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">运行内存由 8GB 降至 6GB，存储均为 256GB，处理器与屏幕等其余硬件基本一致；新版预装 Android 17、旧款 Android 14；新版定价不降反升，预购一成优惠后略低于旧款；目前仅在日本市场宣布</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">同型号新旧版本运行内存 8GB→6GB，存储同为 256GB</li><li data-num="②">厂商明确将零部件市场变化与全球内存价格大幅上涨列为减配主因</li><li data-num="③">新版预装 Android 17，旧款维持 Android 14，同名销售易造成混淆</li><li data-num="④">官方建议重视内存容量的用户选旧款、需要新系统的用户选新款</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">内存涨价从手机、笔电传导至三防平板整机定义，同型号降内存反涨价是 2027 消费电子 BOM 压力的直接样本。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">平板产品线需评估 2027 内存合约价对 6GB/8GB 起步配置的影响，以及同型号跨版本规格变更带来的渠道与合规风险。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">AGM / Pad P2 Active</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-31</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://news.qq.com/rain/a/20261231A02FCC00" target="_blank">腾讯新闻（IT时代网）</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">腾讯新闻 12-31 报道三防平板厂商 AGM 就 Pad P2 Active 日本版内存缩水向用户致歉及官方解释。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">与 14 天窗口内已覆盖的 AGM Pad P5（8 英寸/T7250）为不同型号；新版仅日本市场宣布，国际官网未上架。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 17: 苹果 iPhone Air 2 机模曝光：补上第二颗摄像头，黑白双色，或 2027 年春季发布 -->
+      <div class="intel-card intl" id="card-17">
+        <div class="card-header" onclick="toggleCard('card-17')">
+          <div class="card-num">17</div>
+          <div class="card-title-area">
+            <div class="card-title">苹果 iPhone Air 2 机模曝光：补上第二颗摄像头，黑白双色，或 2027 年春季发布</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">摄像头/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">机模曝光/影像规格补强</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（博主 @i冰宇宙 机模图 + IT之家援引爆料）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">机身背部新增第二颗摄像头，预估为超广角；黑白双色；初代 iPhone Air 为 5.6mm/165g、单颗 4800 万像素融合主摄；爆料称 iPhone Air 2 预计 2027 年春季（3 月左右）发布，第二颗镜头或为 4800 万像素超广角</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">相对初代单摄，第二代机模背部新增第二颗摄像头，补齐超薄机型影像短板</li><li data-num="②">新增镜头预估为超广角，爆料口径或为 4800 万像素</li><li data-num="③">机模提供黑色与白色两种配色</li><li data-num="④">或与基础款 iPhone 18、iPhone 18e 同期在 2027 年春季亮相</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">超薄机身从单摄走向双摄，意味着苹果在 5mm 级厚度内重新分配影像模组、电池与散热空间，将影响超薄机型的结构范式。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">手机超薄形态需跟踪双摄模组堆叠与机身厚度、重量的取舍，作为超薄旗舰结构设计的对标信号。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">苹果 / iPhone Air 2</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-31</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/050/085.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-31 08:45 报道数码博主 @i冰宇宙 12-30 发布的机模照片，并附初代规格对照。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">机模与镜头规格属爆料，苹果未官方确认；具体发布时间与参数以苹果发布会为准。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 18: KiWear Lite / Lite Plus 手势智能指环 1 月 7 日发布：较初代减重 60%、变薄 30% -->
+      <div class="intel-card intl" id="card-18">
+        <div class="card-header" onclick="toggleCard('card-18')">
+          <div class="card-num">18</div>
+          <div class="card-title-area">
+            <div class="card-title">KiWear Lite / Lite Plus 手势智能指环 1 月 7 日发布：较初代减重 60%、变薄 30%</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">传感器/结构/工艺/无线通信</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">穿戴新品预告/交互形态</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（KiWear 闭门体验会邀请 + 维科号展商盘点）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">Lite 较初代 KiWear Black 减重 60%、变薄 30%，侧重手势控制；Lite Plus 尺寸相同并加入语音控制；新增轻响解锁手机、任意桌面变触控板与手势游戏；1 月 7 日在 Encore at Wynn Las Vegas 发布；初代 Kickstarter 逾 2500 名支持者、近 80 万美元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">Lite 系列相对初代减重 60%、变薄 30%，佩戴负担显著下降</li><li data-num="②">轻响一下即可解锁手机等设备，并把任意桌面变成触控板</li><li data-num="③">Lite Plus 在相同尺寸上增加语音控制</li><li data-num="④">支持多款手势控制游戏，官网列出与吉利、极米 MemoMind 等合作</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">智能指环从健康监测转向「手势+语音」随身输入设备，为平板/眼镜/车机提供不占屏幕的交互外设，且初代众筹已验证一定消费需求。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">耳穿戴与智能戒指形态可评估其轻响解锁与桌面触控板手势对平板、AR 眼镜多设备协同的输入价值。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">KiWear / Lite、Lite Plus</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://mp.ofweek.com/wearable/a456714170707" target="_blank">维科号（追焦Focus XR）</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">维科号 12-30 盘点 CES 2027 XR 展商，含 KiWear 1 月 7 日闭门发布会与 Lite/Lite Plus 规格对比。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">CES 场外闭门发布，官方尚未公布最终售价与量产排期；初代众筹数据来自活动页口径。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 19: LG 公布 2027 款 gram Pro 阵容：17 英寸 RTX 5060 独显机型仅重 1570 克 -->
+      <div class="intel-card intl" id="card-19">
+        <div class="card-header" onclick="toggleCard('card-19')">
+          <div class="card-num">19</div>
+          <div class="card-title-area">
+            <div class="card-title">LG 公布 2027 款 gram Pro 阵容：17 英寸 RTX 5060 独显机型仅重 1570 克</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">结构/工艺/散热/电池/快充/AI/NPU</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品阵容发布/CES 2027 前瞻</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">3（LG 官方公布 + 腾讯新闻转快科技 + MySmartPrice）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">旗舰 17Z90VR：17 英寸 2880×1800 WQXGA+ IPS 触控屏、99% DCI-P3、RTX 5060 笔记本 GPU、90Wh、双风扇、1570g（上代 1739g）；16 英寸 OLED 版 12.9mm/1199g/77Wh，峰值 500nit、30–120Hz；14 英寸 14Z95V 950g/71Wh/双风扇；Aerominum 屈服强度较 5052 铝合金高 56%、硬度 4H、抗刮提升约 135%</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">全系采用 Aerominum 铝合金材料，屈服强度较标准 5052 铝合金高 56%，表面硬度 4H</li><li data-num="②">17 英寸 RTX 5060 独显版 1570g 配 90Wh 电池与双风扇散热，较上代减重 169g</li><li data-num="③">16 英寸 OLED 版厚 12.9mm、重 1199g，支持 30–120Hz VRR 与 100% DCI-P3</li><li data-num="④">14 英寸版 950g 并首次在该尺寸引入双风扇</li><li data-num="⑤">内置 gram Claw 端侧优先 AI 智能体，本地检索邮件/日程/文档并在外传前过滤敏感信息</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">在 1.57kg 机身内容纳 RTX 5060 与 90Wh 电池，并用材料升级而非单纯减配实现减重，为轻薄独显本提供可核对的结构与散热样本。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">笔记本轻薄化需拆解 Aerominum 材料与双风扇布局对机身刚性、散热和电池空间的取舍；gram Claw 的端侧优先策略亦可参照。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">LG / gram Pro 2027（17Z90VR 等）</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://news.qq.com/rain/a/20261230A09G6Y00" target="_blank">腾讯新闻（快科技）</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">腾讯新闻 12-30 转快科技，依据 LG 官方公布的 2027 款 gram Pro 阵容整理各尺寸规格与材料参数。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">与 14 天窗口内已覆盖的 gram Pro 2027 AI 16Z99V（990g/Panther Lake）为同系列不同机型；售价与开售时间未公布。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 20: TOZO 预告 AI TOZO 开放式 AI 耳机与 AIVU OpenSight 开发者计划，支持 140+ 语种实时翻译 -->
+      <div class="intel-card intl" id="card-20">
+        <div class="card-header" onclick="toggleCard('card-20')">
+          <div class="card-num">20</div>
+          <div class="card-title-area">
+            <div class="card-title">TOZO 预告 AI TOZO 开放式 AI 耳机与 AIVU OpenSight 开发者计划，支持 140+ 语种实时翻译</div>
+            <div class="card-badges">
+              <span class="source-tag source-a">A</span>
+              <span class="card-domain">AI/NPU/音频/无线通信/传感器</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">CES 2027 新品预告/开放平台</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（ACCESS Newswire 官方通稿 + Yahoo Finance 发布）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">AI TOZO Open-Ear Smart Earbuds 标准版采用耳夹形态，通过「Hey TOZO」语音唤醒；计划功能含日程、待办、备忘、会议录音与摘要、通话实时双向翻译（140+ 语种）；需连接 TOZO App 与云服务；同步推出 AIVU OpenSight 开发者计划，向开发者开放 AIVU 软件能力授权</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">耳夹式开放佩戴形态，通过 Hey TOZO 语音指令调用 AI 助手</li><li data-num="②">计划支持语音日程、待办与备忘，以及会议录音和摘要</li><li data-num="③">通话实时双向翻译支持 140 种以上语言</li><li data-num="④">AI 能力依托 TOZO App 与云服务，具体端侧算力分配未披露</li><li data-num="⑤">AIVU OpenSight 计划向 ISV 与系统集成商开放智能眼镜显示与交互能力授权</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">把开放式耳夹与多语种实时翻译、会议记录打包，并向 AR 开发者开放软件能力，显示 AI 耳机正从单机音频设备转为跨终端入口与平台。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">AI 耳机·耳穿戴需跟踪耳夹形态+云端大模型的功能组合与延迟，以及耳机/眼镜跨设备 AI 能力复用的平台化路径。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">TOZO / AI TOZO、AIVU OpenSight</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://finance.yahoo.com/technology/ai/articles/tozo-teases-ai-powered-open-174500748.html" target="_blank">Yahoo Finance（ACCESS Newswire）</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">TOZO 12-30 通过 ACCESS Newswire 发布 CES 2027 官方通稿，Yahoo Finance 12-31 刊载全文。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方通稿为 A 级一手信源，但产品为 CES 预览，详细规格、售价与上市日期另行公布；AI 功能依赖云服务。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 21: Garmin Instinct 4 Pro / Solar 曝将于 CES 2027 发布，加入表上地图与更强处理器 -->
+      <div class="intel-card intl" id="card-21">
+        <div class="card-header" onclick="toggleCard('card-21')">
+          <div class="card-num">21</div>
+          <div class="card-title-area">
+            <div class="card-title">Garmin Instinct 4 Pro / Solar 曝将于 CES 2027 发布，加入表上地图与更强处理器</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">SoC/芯片/传感器/电池/快充</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">展会新品曝光/规格方向</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（供应链消息 + ByteBrief 汇总）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">消息称 Garmin 将在 CES 2027 推出 Instinct 4 Pro 与 Instinct 4 Solar；预计配备表上地图与较 Instinct 3（2025 年 1 月发布）更强的处理器；具体规格与定价未公布</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">Instinct 系列户外手表升级至第四代 Pro 与 Solar 双型号</li><li data-num="②">预计新增表上地图显示能力，强化离线导航</li><li data-num="③">处理器较 2025 年 1 月发布的 Instinct 3 升级</li><li data-num="④">CES 2027 为预期发布窗口</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">户外手表把地图与算力下放到 Instinct 中高端线，反映离线导航与端侧图形能力正成为运动手表的新竞争点。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">智能手表户外线需评估表上地图对存储、屏幕功耗与定位芯片的联动要求，作为 2027 竞品对标线索。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Garmin / Instinct 4 Pro、Instinct 4 Solar</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-29</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://bytebrief.ai/article/90e5f6bc6787fd4f448d5325dd2162c6ef5ae43dadad814cff85cadcd1931cde" target="_blank">ByteBrief</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">ByteBrief 汇总 CES 2027 前供应链消息，指出 Instinct 4 Pro 与 Solar 可能搭载表上地图与更强处理器。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">消息源未具名且 Garmin 未官宣，具体规格与发布时间需 CES 现场核验，按传闻线索降 C 级收录。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 22: 三星 Galaxy Z Fold 9 系列曝重新支持 S Pen，三星笔记 4.4.51.9 代码出现 F98 新设备 -->
+      <div class="intel-card intl" id="card-22">
+        <div class="card-header" onclick="toggleCard('card-22')">
+          <div class="card-num">22</div>
+          <div class="card-title-area">
+            <div class="card-title">三星 Galaxy Z Fold 9 系列曝重新支持 S Pen，三星笔记 4.4.51.9 代码出现 F98 新设备</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">折叠屏/手写笔/触控/AI/NPU</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">软件代码线索/折叠屏交互回归</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（SammyGuru 应用拆解 + IT之家报道）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">三星笔记 4.4.51.9 版笔迹预测设备列表含 F92、F93、F94、F95、F98；前四项对应 Z Fold 3 至 Z Fold 6，F98 被视为 Z Fold 9 系列新代号；Z Fold 7 与 Z Fold 8 对应 F96、F97 未出现在列表中</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">三星笔记 4.4.51.9 包含笔迹预测设备列表，新增 F98 代号</li><li data-num="②">Z Fold 3 至 Z Fold 6 均支持 S Pen，Z Fold 7 与 Z Fold 8 取消手写笔支持</li><li data-num="③">F98 被解读为 Z Fold 9 / Z Fold 9 Ultra 重新引入 S Pen 的信号</li><li data-num="④">手写笔回归涉及折叠屏触控层与笔迹预测软件适配</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">折叠屏在追求轻薄后重新找回手写笔，说明大屏生产力和笔记交互仍是折叠旗舰差异化关键，值得跟踪触控栈与笔身收纳方案。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">折叠屏与手写笔触控维度需评估 S Pen 回归对折叠内屏触控层、EMR 方案与整机厚度的影响。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">三星 / Galaxy Z Fold 9 系列</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-28</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/048/268.htm" target="_blank">IT之家（转 SammyGuru）</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-28 06:47 报道 SammyGuru 对三星笔记 4.4.51.9 应用代码的拆解与机型代号推断。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">由应用代码推断，三星尚未官方确认 Z Fold 9 的手写笔支持与具体机型代号。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 23: 联想 Googlebook Duet 13 曝光：13 英寸可拆平板 + 双 USB-C + 磁吸手写笔，传 1 月 CES 2027 发布 -->
+      <div class="intel-card intl" id="card-23">
+        <div class="card-header" onclick="toggleCard('card-23')">
+          <div class="card-num">23</div>
+          <div class="card-title-area">
+            <div class="card-title">联想 Googlebook Duet 13 曝光：13 英寸可拆平板 + 双 USB-C + 磁吸手写笔，传 1 月 CES 2027 发布</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/显示/OLED/无线通信/手写笔/触控/AI/NPU/结构/工艺</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-coming">即将上市</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">新品曝光/认证与发布节奏</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">3（9to5Google/Evan Blass 渲染图 + Notebookcheck + 快科技转述）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">13 英寸屏幕；可拆卸键盘与磁吸顶部充电手写笔；双 USB-C 接口（顶部竖持可用 + 左下电源口）；对角折叠磁吸背盖支架；后置摄像头旁 Glowbar 灯条；实体开关；蓝牙 SIG 认证型号 Duet 13M9611；报道称搭载联发科天玑 CX C10 Max（3nm、55 TOPS NPU）、16GB LPDDR5X 与 UFS 4.0；预计 2027 年 1 月 CES 2027 亮相</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">13 英寸可拆平板形态，键盘可分离并配有物理开关</li><li data-num="②">手写笔磁吸顶边吸附并充电，双 USB-C 支持竖持接线</li><li data-num="③">磁吸对角折叠背盖支架支持横竖两向站立</li><li data-num="④">后置摄像头旁 Glowbar 灯条与摄像头物理隐私开关</li><li data-num="⑤">Googlebook OS 融合 Android 应用与桌面窗口逻辑</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">Googlebook 阵营从一体笔记本扩展到 13 英寸可拆平板，采用天玑 CX 平板级芯片与 55 TOPS NPU，是 Android 桌面化与平板生产力融合的新形态样本。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">平板与笔记本跨界形态需跟踪 13 英寸可拆结构、双 USB-C 竖持供电、磁吸支架与笔充布局，以及 55 TOPS NPU 在端侧 AI 生产力场景的功耗表现。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">联想 / Googlebook Duet 13</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-11-15</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://9to5google.com/2026/11/15/lenovo-googlebook-duet-13-leak/" target="_blank">9to5Google</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">9to5Google 11-15 依据 Evan Blass 渲染图确认 13 英寸屏、可拆键盘、手写笔、双 USB-C、磁吸支架与 Glowbar，并指出 1 月发布对应 CES 2027；芯片与内存由 TechNewsReel 综合 9to5Google/Chrome Unboxed 及蓝牙 SIG 认证补充。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">渲染图与认证信息非官宣规格，SoC/内存/存储与最终定价待 CES 2027 官方确认；按可拆平板形态归入平板口径。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 24: Ixana 将在 CES 2027 演示 Wi-R 人体电场通信芯片：眼镜向手机连续传第一视角视频 -->
+      <div class="intel-card intl" id="card-24">
+        <div class="card-header" onclick="toggleCard('card-24')">
+          <div class="card-num">24</div>
+          <div class="card-title-area">
+            <div class="card-title">Ixana 将在 CES 2027 演示 Wi-R 人体电场通信芯片：眼镜向手机连续传第一视角视频</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">无线通信/传感器/电池/快充</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">无线通信芯片/端侧互连方案</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（Ixana 官网数据 + 维科号展商盘点）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">Wi-R 利用人体局部电场传输数据，速率 5–20 Mbit/s，每比特能耗比蓝牙 LE 低约 38 倍；场景包括眼镜向手机连续传输第一视角彩色视频，以及戒指、眼镜与手表之间联动；展位威尼斯人 A–D 厅 56226</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">以人体局部电场作为传输介质，替代传统蓝牙完成贴身设备间数据交换</li><li data-num="②">数据速率 5–20 Mbit/s，每比特能耗较蓝牙 LE 降低约 38 倍</li><li data-num="③">支持眼镜向手机连续传输第一视角彩色视频</li><li data-num="④">面向戒指、眼镜与手表之间的低功耗联动</li><li data-num="⑤">CES 2027 现场进行方案演示</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">第一视角视频连续回传是 AI 眼镜的最大功耗瓶颈之一，Wi-R 若成立可显著降低眼镜无线链路功耗并减少对手机 Wi-Fi 直连依赖。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">AR/AI 眼镜与耳穿戴需评估 Wi-R 在人体耦合、佩戴姿态与金属镜框条件下的稳定性，作为低功耗互连备选路线。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Ixana / Wi-R</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://mp.ofweek.com/wearable/a456714170707" target="_blank">维科号（追焦Focus XR）</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">维科号 12-30 展商盘点引用 Ixana 官网给出的速率与能效数据。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">CES 现场为方案演示，尚无量产终端客户与实测功耗报告；速率与能效为厂商官网口径。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 25: Frore 发布 AirJet Mini G3 固态主动散热芯片：同体积解热能力由 7.5W 提升至 10W -->
+      <div class="intel-card intl" id="card-25">
+        <div class="card-header" onclick="toggleCard('card-25')">
+          <div class="card-num">25</div>
+          <div class="card-title-area">
+            <div class="card-title">Frore 发布 AirJet Mini G3 固态主动散热芯片：同体积解热能力由 7.5W 提升至 10W</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">散热/结构/工艺/BMS/电源</span>
+              <span class="stars">★★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">散热器件迭代/量产规格</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（Frore 官方发布 + IT之家报道）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">27×41.5×2.75mm、7g；总解热能力 10W（二代 7.5W，提升 1/3）；最大功耗 1.2W；背压 2000Pa（二代 1750Pa）；最大噪声 24 dB(A)；同时发布 AirJet PAK 5C-G3 散热模块</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">全固态 MEMS 主动风冷散热芯片，在相同尺寸、质量、功耗和噪声下将解热能力从 7.5W 提升到 10W</li><li data-num="②">背压从 1750Pa 提升至 2000Pa，支持更高风阻安装环境</li><li data-num="③">27×41.5×2.75mm、7g、最大功耗 1.2W、最大噪声 24 dB(A)</li><li data-num="④">同步推出 AirJet PAK 5C-G3 散热模块，面向无风扇紧凑型系统</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">2.75mm 厚固态主动散热器件把持续解热能力推到 10W，为无风扇平板与紧凑笔电释放更高芯片功耗提供可量产路径。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">平板与轻薄笔电散热需评估 AirJet Mini G3 在 2.75mm 厚度内的 10W 持续散热与 24dB(A) 噪声表现，作为主动固态散热候选。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Frore Systems / AirJet Mini G3</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-30</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/050/015.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-30 20:41 报道 Frore Systems 当地时间当日发布第三代 AirJet Mini 与 PAK 5C-G3，附 G2/G3 参数对照表。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">首批搭载机型原文未完整展开，未作推断；归类理由：紧凑型笔电/平板散热供应链信号，补笔记本配额。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 26: 三星显示与 Everysight 合作开发下一代 AR 眼镜显示：RGB OLEDoS 面板 + BEAM1 投影光学 -->
+      <div class="intel-card intl" id="card-26">
+        <div class="card-header" onclick="toggleCard('card-26')">
+          <div class="card-num">26</div>
+          <div class="card-title-area">
+            <div class="card-title">三星显示与 Everysight 合作开发下一代 AR 眼镜显示：RGB OLEDoS 面板 + BEAM1 投影光学</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/结构/工艺/摄像头</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">上游光学与面板合作</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（三星显示官方宣布 + IT之家报道）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">三星显示提供 RGB OLEDoS 硅基 OLED 面板，Everysight 提供 BEAM1 投影光学技术；以 Maverick AI 智能眼镜为测试平台，计划 2027 年上半年展示首款原型；三星显示 AWE USA 2026 展示的 RGB 硅基 OLED 亮度可达 40000 尼特</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">三星显示提供 RGB OLEDoS 硅基 OLED 微显示面板，Everysight 提供 BEAM1 投影光学</li><li data-num="②">目标在控制成本的同时实现高亮度全彩显示</li><li data-num="③">以 Everysight Maverick AI 智能眼镜作为测试方案，2027 上半年展示首款原型</li><li data-num="④">三星显示 2023 年收购 RGB OLEDoS 企业 eMagin，AWE USA 2026 曾展示 40000 尼特面板</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">40000 尼特级 RGB OLEDoS 与轻量投影光学组合，指向全彩高亮 AR 眼镜在户外可用性与成本上的一次关键推进。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">AR 眼镜显示路线需对比 RGB OLEDoS + 投影光学与 Micro LED + 光波导的成本、亮度和体积，作为 2027 原型评估输入。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">三星显示 / Everysight</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-29</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/049/017.htm" target="_blank">IT之家</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-29 13:56 报道三星显示与 Everysight 合作内容及原型展示时间表。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">首款原型计划 2027 年上半年展示，尚未量产；40000 尼特为三星显示此前 AWE 展示面板数据，非本合作方案实测值。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 27: 韩国显示产业协会预计 2027 全球显示市场仅微增 0.1%，芯片涨价与客户压价双重夹击 -->
+      <div class="intel-card intl" id="card-27">
+        <div class="card-header" onclick="toggleCard('card-27')">
+          <div class="card-num">27</div>
+          <div class="card-title-area">
+            <div class="card-title">韩国显示产业协会预计 2027 全球显示市场仅微增 0.1%，芯片涨价与客户压价双重夹击</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">显示/OLED/认证/合规</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">行业权威预测/供应链成本</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（韩国显示产业协会报告 + 韩联社）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">预计 2027 年全球显示市场规模 1296 亿美元，同比微增 0.1%；报告将困境概括为「半导体繁荣的悖论」：驱动芯片涨价推高面板厂成本，同时手机与 PC 厂商因采购半导体成本上升反过来要求面板降价</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">折叠屏手机等高端产品需求增长，但中低端出货量下滑拖累整体规模</li><li data-num="②">驱动 IC 等半导体零部件涨价抬高面板制造成本</li><li data-num="③">整机厂因半导体涨价压缩预算，反向要求面板供应商下调交货价格</li><li data-num="④">面板厂在成本上行与售价承压之间被双向挤压</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">2027 面板报价与供应策略将直接受驱动 IC 涨价和中低端需求萎缩影响，是平板与笔电屏选型和年度成本谈判的关键背景。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">平板显示采购需把驱动 IC 涨价与面板压价的博弈纳入 2027 BOM 预测，并评估高端 OLED/高刷屏与中低端 LCD 的分化。按面板供应链信号归入平板类。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">韩国显示产业协会</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-28</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.ithome.com/1/048/549.htm" target="_blank">IT之家（转韩联社）</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">IT之家 12-28 16:38 援引韩联社报道韩国显示产业协会《以 2026 年十大关键词展望 2027 年显示产业》报告。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">市场规模为协会预测值；归类理由：面板供应链成本信号，补国际区平板配额，非整机新品。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 28: Souler AI Character Speaker 退款后转向 Holopod，计划 2027 年 1 月初 CES 期间开启众筹 -->
+      <div class="intel-card intl" id="card-28">
+        <div class="card-header" onclick="toggleCard('card-28')">
+          <div class="card-num">28</div>
+          <div class="card-title-area">
+            <div class="card-title">Souler AI Character Speaker 退款后转向 Holopod，计划 2027 年 1 月初 CES 期间开启众筹</div>
+            <div class="card-badges">
+              <span class="source-tag source-c">C</span>
+              <span class="card-domain">音频/AI/NPU</span>
+              <span class="stars">★★★</span>
+              <span class="status-tag status-progress">进行中</span>
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">众筹项目调整/AI 陪伴音箱进展</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（Souler Kickstarter 官方更新 + 项目页支持数据）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">Souler 1 订单已全额退款；Holopod 确认 2027 年 1 月初、CES 期间启动 Kickstarter；项目处于模具与功能原型试装阶段；语音交互集成 Seed TTS 3.0，改进记忆管理与角色声音；Souler 项目页累计 470 名支持者、约 191801 新元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">Souler 1 订单完成全额退款，团队转向 Holopod 硬件与创作者平台</li><li data-num="②">Holopod 进入模具与功能原型试装阶段，1 月初 CES 期间启动众筹</li><li data-num="③">语音角色系统正在集成 Seed TTS 3.0 并扩充音色目录</li><li data-num="④">改进记忆比对与清理规则，明确清空只作用于当前页面显示的条目</li><li data-num="⑤">角色平台重构登录与六位邮箱验证码流程</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">AI 角色音箱从首代退款转向新形态，暴露情感陪伴类音频硬件在交付与记忆管理上的真实门槛，对同类产品定义有警示价值。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">智能音箱与桌面 AI 硬件需关注角色语音、长期记忆与内容合规的工程实现，避免把概念演示当作可交付量产功能。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">Souler AI / Holopod</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-23</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.kickstarter.com/projects/souler/souler-ai-live-speaker/posts/4886860?lang=es" target="_blank">Kickstarter（Souler 官方更新）</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">Souler 官方 Kickstarter 更新帖（12-23），说明 Souler 1 全额退款与 Holopod 1 月初众筹计划及软硬件进度。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">项目方自述，Holopod 尚未正式发布且无完整规格与定价；按众筹/社群信源降 C 级，非量产信号。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 29: THL MagCharge MC01-B 七合一充电底座：25W Qi2.2 磁吸 + 闹钟 + 夜灯 -->
+      <div class="intel-card intl" id="card-29">
+        <div class="card-header" onclick="toggleCard('card-29')">
+          <div class="card-num">29</div>
+          <div class="card-title-area">
+            <div class="card-title">THL MagCharge MC01-B 七合一充电底座：25W Qi2.2 磁吸 + 闹钟 + 夜灯</div>
+            <div class="card-badges">
+              <span class="source-tag source-a">A</span>
+              <span class="card-domain">电池/快充/认证/合规/无线通信</span>
+              <span class="stars">★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">多功能无线充新品/认证规格</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">2（THL 官方博客产品说明 + 用户评价汇总）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">25W 磁吸无线充（兼容 MagSafe 与 Qi2.2）、15W 通用手机充电板、耳机充电区、Apple Watch 充电座，背面 USB-A 与 USB-C 双有线输出；顶部触控面板支持 12/24 小时制与温度切换、3 档时钟亮度、冷白/自然/暖白夜灯、本地存储 1 个闹钟与 9 分钟贪睡；蓝牙对时，配套 App 免注册</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">25W 磁吸无线充电兼容 MagSafe 与 Qi2.2，另配 15W 通用充电板与耳机、手表充电位</li><li data-num="②">背面 USB-A 与 USB-C 双有线输出，实现 7 合 1 桌面补电</li><li data-num="③">基础时钟、亮度、夜灯与闹钟设置可在机身触控面板本地完成，无需 App</li><li data-num="④">蓝牙与手机同步时间，App 支持多闹钟预设且无需注册账号</li><li data-num="⑤">官方明确提醒需取下金属环、金属手机壳以防过热</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">Qi2.2 25W 磁吸与闹钟、夜灯、多设备充电整合进单一床头底座，并保留离线本地控制，代表桌面充电从参数竞争转向空间与交互整合。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">无线充产品线可对照 25W Qi2.2 线圈与时钟/灯控的电磁兼容、温控与本地触控交互设计，评估多合一底座的成本结构。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">THL / MagCharge MC01-B</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-28</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.thl.com.cn/en-us/blogs/news/one-dock-replaces-your-charger-alarm-night-light-thl-magcharge-mc01-b-review" target="_blank">THL 官方博客</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">THL 官方博客 12-28 发布 MC01-B 升级版说明，列出 7 合 1 功率配置、本地控制与已知限制。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">厂商自述评测，时钟亮度仅 3 档预设、长时间蓝牙对时存在轻微漂移，均已按原文如实注明。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- Card 30: 亚马逊 Alexa Tablet 11 年末降至 199.99 美元：11 英寸 2.5K 90Hz + 8GB 内存 + Android 16 原生 Google Play -->
+      <div class="intel-card intl" id="card-30">
+        <div class="card-header" onclick="toggleCard('card-30')">
+          <div class="card-num">30</div>
+          <div class="card-title-area">
+            <div class="card-title">亚马逊 Alexa Tablet 11 年末降至 199.99 美元：11 英寸 2.5K 90Hz + 8GB 内存 + Android 16 原生 Google Play</div>
+            <div class="card-badges">
+              <span class="source-tag source-b">B</span>
+              <span class="card-domain">SoC/芯片/显示/OLED/电池/快充/无线通信/手写笔/触控/AI/NPU</span>
+              <span class="stars">★★★★</span>
+              
+            </div>
+          </div>
+          <span class="card-toggle">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-content">
+            <div class="field-grid">
+              <div class="field"><div class="field-label">信号类型</div><div class="field-value">在售机型价格调整/规格核对</div></div>
+              <div class="field"><div class="field-label">印证源数</div><div class="field-value">3（Amazon 官方开发者规格页 + Android Authority 报道 + Amazon 商品页）</div></div>
+              <div class="field full"><div class="field-label">关键参数</div><div class="field-value">11 英寸 2560×1600 IPS 屏、90Hz；联发科 MT8189 八核（2×A78 2.0GHz + 6×A55 2.0GHz，Mali-G57 MC2@880MHz）；8GB LPDDR5，64/128GB 存储；Android 16（API 36）与完整 Google Play；Wi-Fi 6、蓝牙 5.3 BLE；前后 800 万像素摄像头；支持 USI 手写笔，最长 15 小时视频播放；标价 329.99 美元，年末促销 199.99 美元</div></div>
+              <div class="field full"><div class="field-label">技术特性</div><div class="field-value"><ul class="tech-list"><li data-num="①">放弃 Fire OS 与 Amazon Appstore，改用 Android 16 并开放完整 Google Play 生态</li><li data-num="②">11 英寸 2.5K 90Hz 铝合金一体机身，支持 USI 手写笔</li><li data-num="③">联发科 MT8189 八核配 8GB LPDDR5，双扬声器支持 Dolby Atmos</li><li data-num="④">Alexa Plus 融入系统，支持影音、阅读与智能家居控制</li></ul></div></div>
+              <div class="field full"><div class="field-label">为什么重要</div><div class="field-value">亚马逊中端平板转向原生 Android + Google Play，并以 199.99 美元促销价切入，直接改变 200 美元档安卓平板的应用生态与价格基准。</div></div>
+              <div class="field full"><div class="field-label">智能终端关联点</div><div class="field-value">平板产品线需对标其 11 英寸 2.5K 90Hz + 8GB + Android 16 的成本结构，以及 Alexa Plus 与 Google Play 双生态叠加对系统定义的影响。</div></div>
+              <div class="field"><div class="field-label">厂商/型号</div><div class="field-value">亚马逊 / Alexa Tablet 11 (2026)</div></div>
+              <div class="field"><div class="field-label">时间</div><div class="field-value">2026-12-08</div></div>
+              <div class="field"><div class="field-label">URL</div><div class="field-value"><a href="https://www.androidauthority.com/alexa-tablet-11-deal-3744058/" target="_blank">Android Authority</a></div></div>
+              <div class="field"><div class="field-label">信源明细</div><div class="field-value">Android Authority 12-08 报道 11 英寸 2.5K 90Hz、8GB 内存、Android 16 与 199.99 美元促销价；Amazon 官方开发者规格页核对 MT8189、2560×1600、8GB LPDDR5 等硬件字段。</div></div>
+              <div class="field full"><div class="field-label">备注待印证</div><div class="field-value">官方规格页最后修改于 2026-10-08，超出 60 天搜索窗，仅作参数交叉印证；促销价与时效以渠道为准。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+  </div>
+
+</div>
+<script>
+function toggleCard(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains('expanded')) { el.classList.remove('expanded'); }
+  else { el.classList.add('expanded'); }
+}
+</script>
+</body>
+</html>
